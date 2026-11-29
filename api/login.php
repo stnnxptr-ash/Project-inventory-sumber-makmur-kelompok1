@@ -2,7 +2,7 @@
 
 
 //ini untuk memanggil database yang sudah dibuat di file config supaya terhubung dan 
-require_once '../config.php';
+require_once 'config.php';
 
 
 /*
