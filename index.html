@@ -1,11 +1,438 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>stockwise</title>
+    <title>Dashboard - STOCKWISE</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS Utama -->
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body>
-    <h1>Welcome to StockWise</h1>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="bi bi-box-seam"></i>
+            <span>STOCKWISE</span>
+        </div>
+
+        <div class="menu-title">MENU UTAMA</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="index.html" class="menu-link active">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="barang.html" class="menu-link">
+                <i class="bi bi-box"></i>
+                <span>Data Barang</span>
+            </a>
+
+            <a href="barang_masuk.html" class="menu-link">
+                <i class="bi bi-box-arrow-in-down"></i>
+                <span>Barang Masuk</span>
+            </a>
+
+            <a href="barang_keluar.html" class="menu-link">
+                <i class="bi bi-box-arrow-up"></i>
+                <span>Barang Keluar</span>
+            </a>
+
+            <a href="notifikasi.html" class="menu-link">
+                <i class="bi bi-bell"></i>
+                <span>Notifikasi Stok</span>
+            </a>
+
+            <a href="laporan.html" class="menu-link">
+                <i class="bi bi-file-earmark-text"></i>
+                <span>Laporan Persediaan</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="login.html" class="menu-link logout-link">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h2>Dashboard</h2>
+                <p>Ringkasan persediaan barang elektronik</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <div class="profile-info">
+                    <strong>Budi Santoso</strong>
+                    <small>Admin Gudang</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME -->
+        <section class="welcome-section">
+
+            <div>
+                <h3>Selamat datang, Budi!</h3>
+                <p>
+                    Ringkasan persediaan barang elektronik
+                </p>
+            </div>
+
+            <div class="welcome-date">
+                <i class="bi bi-calendar3"></i>
+                Kamis, 26 November 2026
+            </div>
+
+        </section>
+
+
+        <!-- STATISTIK -->
+        <section class="statistics">
+
+            <div class="stat-card blue">
+
+                <div class="stat-info">
+                    <p>Total Barang</p>
+                    <h3>128</h3>
+                    <small>jenis barang terdaftar</small>
+                </div>
+
+                <div class="stat-icon">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card green">
+
+                <div class="stat-info">
+                    <p>Stok Tersedia</p>
+                    <h3>112</h3>
+                    <small>jenis berstatus aman</small>
+                </div>
+
+                <div class="stat-icon">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card orange">
+
+                <div class="stat-info">
+                    <p>Stok Menipis</p>
+                    <h3>11</h3>
+                    <small>perlu restok segera</small>
+                </div>
+
+                <div class="stat-icon">
+                    <i class="bi bi-exclamation-triangle"></i>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card red">
+
+                <div class="stat-info">
+                    <p>Stok Habis</p>
+                    <h3>5</h3>
+                    <small>perlu segera dipesan</small>
+                </div>
+
+                <div class="stat-icon">
+                    <i class="bi bi-x-circle"></i>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GRAFIK -->
+        <section class="dashboard-charts">
+
+            <!-- GRAFIK BARANG MASUK DAN KELUAR -->
+            <div class="content-card chart-card">
+
+                <div class="card-header-custom">
+                    <div>
+                        <h5>Barang Masuk dan Barang Keluar</h5>
+                        <p>Jumlah barang berdasarkan bulan (unit)</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="stockMovementChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <!-- GRAFIK STATUS STOK -->
+            <div class="content-card stock-card">
+
+                <div class="card-header-custom">
+                    <div>
+                        <h5>Status Persediaan</h5>
+                        <p>Ringkasan kondisi stok barang</p>
+                    </div>
+                </div>
+
+                <div class="stock-chart-container">
+                    <canvas id="stockStatusChart"></canvas>
+                </div>
+
+                <div class="stock-legend">
+
+                    <div class="legend-item">
+                        <span class="legend-dot available"></span>
+                        <span>Tersedia</span>
+                        <strong>112</strong>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-dot low"></span>
+                        <span>Menipis</span>
+                        <strong>11</strong>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-dot empty"></span>
+                        <span>Habis</span>
+                        <strong>5</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TABEL BARANG TERBARU -->
+        <section class="content-card latest-items">
+
+            <div class="card-header-custom">
+
+                <div>
+                    <h5>Barang Terbaru</h5>
+                    <p>Daftar persediaan barang elektronik</p>
+                </div>
+
+                <a href="barang.html" class="view-all">
+                    Lihat Semua
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Kode Barang</th>
+                            <th>Nama Barang</th>
+                            <th>Kategori</th>
+                            <th>Stok</th>
+                            <th>Stok Minimum</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>ELK-001</td>
+                            <td>Laptop ASUS Vivobook 14</td>
+                            <td>Laptop</td>
+                            <td>24</td>
+                            <td>5</td>
+                            <td><span class="status available-status">Tersedia</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ELK-002</td>
+                            <td>Monitor LG 24" 24MR400</td>
+                            <td>Monitor</td>
+                            <td>4</td>
+                            <td>8</td>
+                            <td><span class="status low-status">Menipis</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ELK-003</td>
+                            <td>Mouse Logitech M185</td>
+                            <td>Aksesori</td>
+                            <td>86</td>
+                            <td>20</td>
+                            <td><span class="status available-status">Tersedia</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ELK-004</td>
+                            <td>Keyboard Logitech K120</td>
+                            <td>Aksesori</td>
+                            <td>0</td>
+                            <td>15</td>
+                            <td><span class="status empty-status">Habis</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ELK-005</td>
+                            <td>Printer Epson L3250</td>
+                            <td>Printer</td>
+                            <td>12</td>
+                            <td>5</td>
+                            <td><span class="status available-status">Tersedia</span></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            <p>© 2026 STOCKWISE - Sistem Informasi Manajemen Inventaris Barang Elektronik</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    // GRAFIK BARANG MASUK DAN KELUAR
+    const movementCanvas = document.getElementById('stockMovementChart');
+
+    new Chart(movementCanvas, {
+        type: 'line',
+
+        data: {
+            labels: ['Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov'],
+
+            datasets: [
+                {
+                    label: 'Barang Masuk',
+                    data: [150, 180, 210, 240, 205, 246],
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                },
+
+                {
+                    label: 'Barang Keluar',
+                    data: [120, 165, 172, 198, 176, 189],
+                    borderColor: '#f59e0b',
+                    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }
+            ]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    position: 'top'
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+
+    // GRAFIK STATUS PERSEDIAAN
+    const statusCanvas = document.getElementById('stockStatusChart');
+
+    new Chart(statusCanvas, {
+        type: 'doughnut',
+
+        data: {
+            labels: ['Tersedia', 'Menipis', 'Habis'],
+
+            datasets: [{
+                data: [112, 11, 5],
+                backgroundColor: [
+                    '#22c55e',
+                    '#f59e0b',
+                    '#ef4444'
+                ],
+                borderWidth: 0
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            cutout: '70%',
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+
+</script>
+
 </body>
 </html>
