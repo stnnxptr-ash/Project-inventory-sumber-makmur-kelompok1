@@ -20,3 +20,117 @@ body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--
 .login-card .form-control.is-invalid{border:2px solid #ef4444;background-image:none}
 .hint-password{font-size:.8rem;margin-top:6px;color:#fff}
 .hint-password.d-none{display:none}
+
+/* ===== Layout umum (sidebar, topbar, konten) ===== */
+.sidebar{position:fixed;inset:0 auto 0 0;width:260px;background:var(--navy);display:flex;flex-direction:column;padding:16px;z-index:100}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:1.25rem;margin-bottom:28px}
+.sidebar .nav-link{color:#cbd5f5;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;font-size:.92rem;margin-bottom:6px}
+.sidebar .nav-link:hover{background:rgba(255,255,255,.08);color:#fff}
+.sidebar .nav-link.active{background:var(--blue);color:#fff;font-weight:600}
+.sidebar .logout{margin-top:auto}
+.main{margin-left:260px;min-height:100vh}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:16px 28px;display:flex;justify-content:space-between;align-items:center}
+.topbar h1{font-size:1.3rem;font-weight:700;margin:0}
+.topbar p{margin:0;color:var(--muted);font-size:.85rem}
+.avatar{width:40px;height:40px;border-radius:50%;background:#dbeafe;color:var(--navy);font-weight:700;display:grid;place-items:center;font-size:.85rem}
+.btn-icon{width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:10px;display:grid;place-items:center}
+.content{padding:24px 28px}
+
+/* ===== Kartu, tombol, tabel, badge ===== */
+.card-sw{background:#fff;border:1px solid var(--line);border-radius:14px}
+.card-head{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.card-head h2{font-size:1rem;font-weight:600;margin:0}
+.btn-sw{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:600;font-size:.9rem}
+.btn-sw:hover{background:#172e6e;color:#fff}
+.btn-outline-sw{background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-weight:600;font-size:.9rem}
+.table-sw{margin:0;font-size:.88rem}
+.table-sw th{background:#f8fafc;color:var(--muted);font-weight:500;font-size:.8rem;border-bottom:1px solid var(--line);padding:12px 16px;white-space:nowrap}
+.table-sw td{padding:13px 16px;vertical-align:middle}
+.scroll-table{max-height:640px;overflow:auto}
+.scroll-table thead th{position:sticky;top:0;z-index:1}
+.badge-status{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:500}
+.badge-status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-tersedia{background:#dcfce7;color:#15803d}
+.st-menipis{background:#fef3c7;color:#b45309}
+.st-habis{background:#fee2e2;color:#b91c1c}
+@media(max-width:991px){.sidebar{position:static;width:100%;flex-direction:row;flex-wrap:wrap}.main{margin-left:0}.brand{margin-bottom:8px}.sidebar .logout{margin-top:0}}
+
+/* ===== Layout umum (sidebar, topbar, konten) ===== */
+.sidebar{position:fixed;inset:0 auto 0 0;width:260px;background:var(--navy);display:flex;flex-direction:column;padding:16px;z-index:100}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:1.25rem;margin-bottom:28px}
+.sidebar .nav-link{color:#cbd5f5;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;font-size:.92rem;margin-bottom:6px}
+.sidebar .nav-link .bi{font-size:1.15rem}
+.sidebar .nav-link:hover{background:rgba(255,255,255,.08);color:#fff}
+.sidebar .nav-link.active{background:var(--blue);color:#fff;font-weight:600}
+.sidebar .logout{margin-top:auto}
+.main{margin-left:260px;min-height:100vh}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:16px 28px;display:flex;justify-content:space-between;align-items:center}
+.topbar h1{font-size:1.3rem;font-weight:700;margin:0}
+.topbar p{margin:0;color:var(--muted);font-size:.85rem}
+.avatar{width:40px;height:40px;border-radius:50%;background:#dbeafe;color:var(--navy);font-weight:700;display:grid;place-items:center;font-size:.85rem}
+.btn-icon{width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:10px;display:grid;place-items:center}
+.content{padding:24px 28px}
+@media(max-width:991px){.sidebar{position:static;width:100%;flex-direction:row;flex-wrap:wrap}.main{margin-left:0}.brand{margin-bottom:8px}.sidebar .logout{margin-top:0}}
+
+/* ===== Kartu, tombol, tabel, badge ===== */
+.card-sw{background:#fff;border:1px solid var(--line);border-radius:14px}
+.card-head{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.card-head h2{font-size:1rem;font-weight:600;margin:0}
+.btn-sw{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:9px 18px;font-weight:600;font-size:.9rem}
+.btn-sw:hover{background:#172e6e;color:#fff}
+.btn-outline-sw{background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:8px;padding:8px 16px;font-weight:600;font-size:.9rem}
+.table-sw{margin:0;font-size:.88rem}
+.table-sw th{background:#f8fafc;color:var(--muted);font-weight:500;font-size:.8rem;border-bottom:1px solid var(--line);padding:12px 16px;white-space:nowrap}
+.table-sw td{padding:13px 16px;vertical-align:middle}
+.scroll-table{max-height:640px;overflow:auto}
+.scroll-table thead th{position:sticky;top:0;z-index:1}
+.badge-status{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:500}
+.badge-status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-tersedia{background:#dcfce7;color:#15803d}
+.st-menipis{background:#fef3c7;color:#b45309}
+.st-habis{background:#fee2e2;color:#b91c1c}
+
+/* ===== Halaman Data Barang ===== */
+.search-box{position:relative}
+.search-box .bi-search{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search-box .form-control{height:40px;padding-left:42px;border:1px solid var(--line);border-radius:8px;font-size:.9rem}
+.select-kategori{height:40px;border:1px solid var(--line);border-radius:8px;font-size:.9rem;color:var(--muted);padding:0 12px 0 40px;background-position:left 14px center}
+#btn_tambah_barang{height:40px;white-space:nowrap}
+#btn_tambah_barang .bi{font-size:1.1rem;vertical-align:-2px}
+.tabel-barang{table-layout:fixed;width:100%}
+.tabel-barang th:nth-child(1){width:15%}
+.tabel-barang th:nth-child(2){width:23.5%}
+.tabel-barang th:nth-child(3){width:15.5%}
+.tabel-barang th:nth-child(4){width:8.5%}
+.tabel-barang th:nth-child(5){width:13.5%}
+.tabel-barang th:nth-child(6){width:13.5%}
+.tabel-barang th:nth-child(7){width:10.5%}
+.tabel-barang td{padding:11px 16px;overflow-wrap:anywhere}
+.aksi-wrap{display:flex;gap:8px}
+.btn-aksi{width:32px;height:32px;border:0;border-radius:8px;display:grid;place-items:center;font-size:1rem;cursor:pointer;padding:0}
+.btn-edit{background:#dbeafe;color:#1e3a8a}
+.btn-edit:hover{background:#bfdbfe}
+.btn-hapus{background:#fee2e2;color:#ef4444}
+.btn-hapus:hover{background:#fecaca}
+
+/* ===== Dipakai halaman berikutnya (dashboard, notifikasi, modal, tab) ===== */
+.stat{padding:18px 20px;position:relative}
+.stat .label{color:var(--muted);font-size:.85rem}
+.stat .value{font-size:1.9rem;font-weight:700;line-height:1.2}
+.stat .hint{color:var(--muted);font-size:.8rem}
+.stat .ico{position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:1.1rem}
+.ico-blue{background:#dbeafe;color:var(--navy)}
+.ico-green{background:#dcfce7;color:#15803d}
+.ico-amber{background:#fef3c7;color:#b45309}
+.ico-red{background:#fee2e2;color:#b91c1c}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.chart-box{position:relative;height:260px}
+.notif-item{background:#fff;border:1px solid var(--line);border-left:4px solid;border-radius:10px;padding:14px 18px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.notif-habis{border-left-color:#ef4444}
+.notif-menipis{border-left-color:#f59e0b}
+.modal-content{border-radius:16px;border:0}
+.modal-title{font-weight:700}
+.info-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.info-row span:first-child{color:var(--muted)}
+.nav-pills .nav-link{color:var(--muted);font-weight:600;border-radius:10px}
+.nav-pills .nav-link.active{background:var(--navy);color:#fff}
