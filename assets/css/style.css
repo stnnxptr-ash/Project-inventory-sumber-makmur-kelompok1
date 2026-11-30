@@ -431,3 +431,129 @@ body {
     padding-right: 16px;
   }
 }
+
+
+/* ===== POP-UP (MODAL) ===== */
+
+.sw-modal .modal-content {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.2);
+}
+
+.sw-modal .modal-header {
+  border-bottom: none;
+  padding: 24px 24px 8px;
+}
+
+.sw-modal .modal-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--sw-text);
+}
+
+.sw-modal .modal-body {
+  padding: 8px 24px 16px;
+}
+
+.sw-modal .modal-footer {
+  border-top: none;
+  padding: 8px 24px 24px;
+  gap: 8px;
+}
+
+.sw-modal .form-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sw-text);
+  margin-bottom: 6px;
+}
+
+.sw-modal .form-control,
+.sw-modal .form-select {
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  font-size: 0.9rem;
+}
+
+.sw-modal .form-control:read-only {
+  background: #f1f5f9;
+  color: var(--sw-muted);
+}
+
+.sw-modal .form-control:focus,
+.sw-modal .form-select:focus {
+  border-color: var(--sw-blue);
+  box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.2);
+}
+
+.sw-modal-text {
+  font-size: 0.92rem;
+  color: var(--sw-muted);
+}
+
+/* Tombol Batal / Kembali */
+.btn-sw-outline {
+  height: 44px;
+  background: #ffffff;
+  color: var(--sw-text);
+  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0 22px;
+}
+
+.btn-sw-outline:hover,
+.btn-sw-outline:focus {
+  background: #f1f5f9;
+  color: var(--sw-text);
+}
+
+/* Daftar detail di pop-up konfirmasi */
+.sw-detail {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 8px 16px;
+}
+
+.sw-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.sw-detail-row:last-child {
+  border-bottom: none;
+}
+
+.sw-detail-row dt {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--sw-muted);
+}
+
+.sw-detail-row dd {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--sw-text);
+  margin: 0;
+  text-align: right;
+}
+
+/* Ikon centang di pop-up Berhasil */
+.sw-success-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

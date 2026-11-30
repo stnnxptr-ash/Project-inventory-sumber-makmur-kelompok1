@@ -79,7 +79,7 @@
             </select>
           </div>
           <div class="col-12 col-md-auto">
-            <button type="button" class="btn btn-sw-primary w-100" id="btn_tambah_barang">Tambah Barang</button>
+            <button type="button" class="btn btn-sw-primary w-100" id="btn_tambah_barang" data-bs-toggle="modal" data-bs-target="#modal_tambah_barang">Tambah Barang</button>
           </div>
         </div>
 
@@ -141,6 +141,98 @@
         </div>
 
       </main>
+    </div>
+  </div>
+
+  <div class="modal fade sw-modal" id="modal_tambah_barang" tabindex="-1" aria-labelledby="judul_tambah_barang" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="form_tambah_barang" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title" id="judul_tambah_barang">Tambah Barang</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="kode_barang" class="form-label">Kode Barang</label>
+              <input type="text" class="form-control" id="kode_barang" name="kode_barang" value="ELK-129" readonly>
+            </div>
+            <div class="mb-3">
+              <label for="nama_barang" class="form-label">Nama Barang</label>
+              <input type="text" class="form-control" id="nama_barang" name="nama_barang" placeholder="Masukkan nama barang">
+            </div>
+            <div class="mb-3">
+              <label for="kategori_barang" class="form-label">Kategori</label>
+              <select class="form-select" id="kategori_barang" name="kategori">
+                <option value="">Pilih kategori</option>
+                <option value="Laptop">Laptop</option>
+                <option value="Monitor">Monitor</option>
+                <option value="Aksesori">Aksesori</option>
+                <option value="Printer">Printer</option>
+                <option value="Jaringan">Jaringan</option>
+                <option value="Penyimpanan">Penyimpanan</option>
+                <option value="Proyektor">Proyektor</option>
+                <option value="Audio">Audio</option>
+                <option value="Perangkat Daya">Perangkat Daya</option>
+                <option value="CCTV">CCTV</option>
+                <option value="Perangkat Mobile">Perangkat Mobile</option>
+              </select>
+            </div>
+            <div class="row g-3">
+              <div class="col-6">
+                <label for="stok_barang" class="form-label">Stok</label>
+                <input type="number" class="form-control" id="stok_barang" name="stok" min="0" placeholder="0">
+              </div>
+              <div class="col-6">
+                <label for="stok_minimum_barang" class="form-label">Stok Minimum</label>
+                <input type="number" class="form-control" id="stok_minimum_barang" name="stok_minimum" min="0" placeholder="0">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sw-outline" data-bs-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-sw-primary" id="btn_simpan_barang" data-bs-toggle="modal" data-bs-target="#modal_konfirmasi_tambah">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade sw-modal" id="modal_konfirmasi_tambah" tabindex="-1" aria-labelledby="judul_konfirmasi_tambah" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="judul_konfirmasi_tambah">Konfirmasi Tambah Barang</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <p class="sw-modal-text">Apakah Anda yakin ingin menyimpan data barang berikut?</p>
+          <dl class="sw-detail mb-0">
+            <div class="sw-detail-row"><dt>Kode Barang</dt><dd id="konfirmasi_kode">ELK-129</dd></div>
+            <div class="sw-detail-row"><dt>Nama Barang</dt><dd id="konfirmasi_nama">Laptop Acer Aspire Lite 14</dd></div>
+            <div class="sw-detail-row"><dt>Kategori</dt><dd id="konfirmasi_kategori">Laptop</dd></div>
+            <div class="sw-detail-row"><dt>Jumlah Stok</dt><dd id="konfirmasi_stok">15 unit</dd></div>
+            <div class="sw-detail-row"><dt>Stok Minimum</dt><dd id="konfirmasi_stok_minimum">5 unit</dd></div>
+          </dl>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sw-outline" data-bs-toggle="modal" data-bs-target="#modal_tambah_barang">Kembali</button>
+          <button type="button" class="btn btn-sw-primary" id="btn_ya_simpan" data-bs-toggle="modal" data-bs-target="#modal_berhasil_tambah">Ya, Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade sw-modal" id="modal_berhasil_tambah" tabindex="-1" aria-labelledby="judul_berhasil_tambah" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content text-center">
+        <div class="modal-body py-4">
+          <div class="sw-success-icon"><i class="bi bi-check-lg"></i></div>
+          <h2 class="modal-title mb-2" id="judul_berhasil_tambah">Berhasil Disimpan</h2>
+          <p class="sw-modal-text mb-4">Data barang berhasil ditambahkan.</p>
+          <button type="button" class="btn btn-sw-primary w-100" data-bs-dismiss="modal">Selesai</button>
+        </div>
+      </div>
     </div>
   </div>
 
