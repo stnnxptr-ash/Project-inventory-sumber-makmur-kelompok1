@@ -856,3 +856,29 @@ body {
     gap: 12px;
   }
 }
+
+
+/* ===== LAPORAN PERSEDIAAN ===== */
+
+.sw-filter-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--sw-muted);
+  margin-bottom: 6px;
+}
+
+@media print {
+  .sidebar,
+  .topbar,
+  #form_filter_laporan {
+    display: none;
+  }
+
+  .app-content {
+    width: 100%;
+  }
+
+  .page-body {
+    padding: 0;
+  }
+}
