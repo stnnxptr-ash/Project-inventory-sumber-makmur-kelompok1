@@ -107,8 +107,8 @@
                   <td>5</td>
                   <td><span class="badge-status status-tersedia">Tersedia</span></td>
                   <td>
-                    <button type="button" class="btn-aksi btn-edit" aria-label="Edit"><i class="bi bi-pencil-square"></i></button>
-                    <button type="button" class="btn-aksi btn-hapus" aria-label="Hapus"><i class="bi bi-trash"></i></button>
+                    <button type="button" class="btn-aksi btn-edit" aria-label="Edit" data-bs-toggle="modal" data-bs-target="#modal_edit_barang"><i class="bi bi-pencil-square"></i></button>
+                    <button type="button" class="btn-aksi btn-hapus" aria-label="Hapus" data-bs-toggle="modal" data-bs-target="#modal_hapus_barang"><i class="bi bi-trash"></i></button>
                   </td>
                 </tr>
                 <tr>
@@ -119,8 +119,8 @@
                   <td>8</td>
                   <td><span class="badge-status status-menipis">Menipis</span></td>
                   <td>
-                    <button type="button" class="btn-aksi btn-edit" aria-label="Edit"><i class="bi bi-pencil-square"></i></button>
-                    <button type="button" class="btn-aksi btn-hapus" aria-label="Hapus"><i class="bi bi-trash"></i></button>
+                    <button type="button" class="btn-aksi btn-edit" aria-label="Edit" data-bs-toggle="modal" data-bs-target="#modal_edit_barang"><i class="bi bi-pencil-square"></i></button>
+                    <button type="button" class="btn-aksi btn-hapus" aria-label="Hapus" data-bs-toggle="modal" data-bs-target="#modal_hapus_barang"><i class="bi bi-trash"></i></button>
                   </td>
                 </tr>
                 <tr>
@@ -131,8 +131,8 @@
                   <td>15</td>
                   <td><span class="badge-status status-habis">Habis</span></td>
                   <td>
-                    <button type="button" class="btn-aksi btn-edit" aria-label="Edit"><i class="bi bi-pencil-square"></i></button>
-                    <button type="button" class="btn-aksi btn-hapus" aria-label="Hapus"><i class="bi bi-trash"></i></button>
+                    <button type="button" class="btn-aksi btn-edit" aria-label="Edit" data-bs-toggle="modal" data-bs-target="#modal_edit_barang"><i class="bi bi-pencil-square"></i></button>
+                    <button type="button" class="btn-aksi btn-hapus" aria-label="Hapus" data-bs-toggle="modal" data-bs-target="#modal_hapus_barang"><i class="bi bi-trash"></i></button>
                   </td>
                 </tr>
               </tbody>
@@ -231,6 +231,78 @@
           <h2 class="modal-title mb-2" id="judul_berhasil_tambah">Berhasil Disimpan</h2>
           <p class="sw-modal-text mb-4">Data barang berhasil ditambahkan.</p>
           <button type="button" class="btn btn-sw-primary w-100" data-bs-dismiss="modal">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade sw-modal" id="modal_edit_barang" tabindex="-1" aria-labelledby="judul_edit_barang" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="form_edit_barang" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title" id="judul_edit_barang">Edit Barang</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="edit_kode_barang" class="form-label">Kode Barang</label>
+              <input type="text" class="form-control" id="edit_kode_barang" name="kode_barang" value="ELK-002" readonly>
+            </div>
+            <div class="mb-3">
+              <label for="edit_nama_barang" class="form-label">Nama Barang</label>
+              <input type="text" class="form-control" id="edit_nama_barang" name="nama_barang" value="Monitor LG 24&quot; 24MR400">
+            </div>
+            <div class="mb-3">
+              <label for="edit_kategori_barang" class="form-label">Kategori</label>
+              <select class="form-select" id="edit_kategori_barang" name="kategori">
+                <option value="">Pilih kategori</option>
+                <option value="Laptop">Laptop</option>
+                <option value="Monitor" selected>Monitor</option>
+                <option value="Aksesori">Aksesori</option>
+                <option value="Printer">Printer</option>
+                <option value="Jaringan">Jaringan</option>
+                <option value="Penyimpanan">Penyimpanan</option>
+                <option value="Proyektor">Proyektor</option>
+                <option value="Audio">Audio</option>
+                <option value="Perangkat Daya">Perangkat Daya</option>
+                <option value="CCTV">CCTV</option>
+                <option value="Perangkat Mobile">Perangkat Mobile</option>
+              </select>
+            </div>
+            <div class="row g-3">
+              <div class="col-6">
+                <label for="edit_stok_barang" class="form-label">Stok</label>
+                <input type="number" class="form-control" id="edit_stok_barang" name="stok" min="0" value="4">
+              </div>
+              <div class="col-6">
+                <label for="edit_stok_minimum_barang" class="form-label">Stok Minimum</label>
+                <input type="number" class="form-control" id="edit_stok_minimum_barang" name="stok_minimum" min="0" value="8">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sw-outline" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-sw-primary" id="btn_simpan_perubahan">Simpan Perubahan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade sw-modal" id="modal_hapus_barang" tabindex="-1" aria-labelledby="judul_hapus_barang" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="judul_hapus_barang">Hapus Barang?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <p class="sw-modal-text mb-0">Barang "<span id="hapus_nama">Monitor LG 24" 24MR400</span>" (<span id="hapus_kode">ELK-002</span>) akan dihapus permanen. Tindakan ini tidak dapat dibatalkan.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sw-outline" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-sw-danger" id="btn_ya_hapus">Ya, Hapus</button>
         </div>
       </div>
     </div>
