@@ -639,3 +639,220 @@ body {
   color: #b91c1c;
   margin-top: 4px;
 }
+
+
+/* ===== DASHBOARD ===== */
+
+.sw-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.icon-biru {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.icon-hijau {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.icon-kuning {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.icon-merah {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.sw-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--sw-text);
+}
+
+.sw-chart-box {
+  min-height: 240px;
+}
+
+.sw-legend {
+  font-size: 0.8rem;
+  color: var(--sw-muted);
+}
+
+.sw-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.dot-masuk {
+  background: #1e3a8a;
+}
+
+.dot-keluar {
+  background: #3b82f6;
+}
+
+.dot-hijau {
+  background: #22c55e;
+}
+
+.dot-kuning {
+  background: #f59e0b;
+}
+
+.dot-merah {
+  background: #ef4444;
+}
+
+
+/* ===== HALAMAN DASHBOARD / NOTIFIKASI (index.html) ===== */
+
+/* Dashboard tampil sebagai awal, Notifikasi tampil saat #notifikasi dibuka */
+.app-content:not(:has(#notifikasi:target)) #dashboard {
+  display: block;
+}
+
+.app-layout:not(:has(#notifikasi:target)) .sidebar .nav-dashboard {
+  background: var(--sw-blue);
+  color: #ffffff;
+}
+
+.app-layout:has(#notifikasi:target) .sidebar .nav-notifikasi {
+  background: var(--sw-blue);
+  color: #ffffff;
+}
+
+/* ===== NOTIFIKASI STOK ===== */
+
+.sw-notif-summary {
+  border-radius: 14px;
+  padding: 18px 20px;
+  border: 1px solid transparent;
+}
+
+.summary-habis {
+  background: #fee2e2;
+  border-color: #fecaca;
+}
+
+.summary-habis .sw-notif-number {
+  color: #b91c1c;
+}
+
+.summary-menipis {
+  background: #fef3c7;
+  border-color: #fde68a;
+}
+
+.summary-menipis .sw-notif-number {
+  color: #b45309;
+}
+
+.sw-notif-number {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.sw-notif-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.sw-notif-heading .sw-dot {
+  width: 10px;
+  height: 10px;
+  margin-right: 0;
+}
+
+.text-habis {
+  color: #b91c1c;
+}
+
+.text-menipis {
+  color: #b45309;
+}
+
+.sw-notif-sub {
+  font-size: 0.8rem;
+  color: var(--sw-muted);
+}
+
+.sw-notif-item {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left-width: 4px;
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin-bottom: 10px;
+}
+
+.item-habis {
+  border-left-color: #ef4444;
+}
+
+.item-menipis {
+  border-left-color: #f59e0b;
+}
+
+.sw-notif-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sw-text);
+}
+
+.sw-notif-code {
+  font-size: 0.75rem;
+  color: var(--sw-muted);
+}
+
+.sw-notif-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 110px;
+}
+
+.sw-notif-label {
+  font-size: 0.75rem;
+  color: var(--sw-muted);
+}
+
+.sw-notif-val {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--sw-text);
+}
+
+.val-habis {
+  color: #b91c1c;
+}
+
+.val-menipis {
+  color: #b45309;
+}
+
+@media (max-width: 768px) {
+  .sw-notif-item {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
