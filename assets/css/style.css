@@ -160,3 +160,274 @@ body {
     padding: 24px;
   }
 }
+
+
+/* ===== HALAMAN DALAM (SIDEBAR + ISI) ===== */
+
+.app-page {
+  background: #f8fafc;
+  color: var(--sw-text);
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--sw-blue-dark);
+  padding: 20px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar-brand {
+  margin-bottom: 28px;
+  padding-left: 4px;
+}
+
+.sidebar-logo {
+  width: 38px;
+  height: 38px;
+  background: var(--sw-blue);
+  color: #ffffff;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.sidebar-brand-name {
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.sidebar .nav-link {
+  color: #dbeafe;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 11px 14px;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.sidebar .nav-link.active {
+  background: var(--sw-blue);
+  color: #ffffff;
+}
+
+.sidebar-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 12px;
+}
+
+/* ===== TOPBAR ===== */
+
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 16px 28px;
+}
+
+.topbar-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.topbar-subtitle {
+  font-size: 0.85rem;
+  color: var(--sw-muted);
+}
+
+.btn-notif {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--sw-text);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: var(--sw-blue-dark);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.user-role {
+  font-size: 0.75rem;
+  color: var(--sw-muted);
+}
+
+/* ===== ISI HALAMAN ===== */
+
+.page-body {
+  padding: 24px 28px;
+}
+
+.input-icon .form-control {
+  padding-right: 44px;
+}
+
+.page-body .form-control,
+.page-body .form-select {
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  font-size: 0.9rem;
+}
+
+.btn-sw-primary {
+  height: 44px;
+  background: var(--sw-blue-dark);
+  color: #ffffff;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 0 22px;
+}
+
+.btn-sw-primary:hover,
+.btn-sw-primary:focus {
+  background: #172e6e;
+  color: #ffffff;
+}
+
+/* ===== CARD & TABEL ===== */
+
+.sw-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.sw-card-header {
+  background: #ffffff;
+  font-weight: 600;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.sw-table thead th {
+  background: #f8fafc;
+  color: var(--sw-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.sw-table tbody td {
+  font-size: 0.9rem;
+  padding: 14px 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* ===== BADGE STATUS STOK ===== */
+
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.badge-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-tersedia {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-menipis {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.status-habis {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* ===== TOMBOL AKSI (EDIT & HAPUS) ===== */
+
+.btn-aksi {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  margin-right: 6px;
+}
+
+.btn-edit {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.btn-hapus {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* ===== LAYAR KECIL (HP) ===== */
+
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+  }
+
+  .topbar,
+  .page-body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
