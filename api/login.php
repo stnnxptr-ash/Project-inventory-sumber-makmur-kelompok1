@@ -69,3 +69,12 @@ if ($password === $user['password']) {
         ]
     ]);
 }
+
+
+//ini jika user salah memasukkan password dan username
+echo json_encode([
+    "status"  => "error",
+    "message" => "Username atau password salah!",
+    "data"    => null
+]);
+exit;
