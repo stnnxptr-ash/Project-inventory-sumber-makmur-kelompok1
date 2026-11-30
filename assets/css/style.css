@@ -1,136 +1,162 @@
-:root{--navy:#1e3a8a;--blue:#3b82f6;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc}
-*{box-sizing:border-box}
-body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);margin:0}
+/* ===== STOCKWISE - style.css ===== */
 
-.brand-icon{width:38px;height:38px;border-radius:10px;background:var(--blue);display:grid;place-items:center;font-size:1.1rem;color:#fff}
+:root {
+  --sw-blue-dark: #1e3a8a;
+  --sw-blue: #3b82f6;
+  --sw-text: #1e293b;
+  --sw-muted: #64748b;
+  --sw-font: 'Inter', sans-serif;
+}
 
-/* ===== Halaman Login ===== */
-.login-page{min-height:100vh;background:linear-gradient(#f8fafc,#dbe7fb);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
-.login-brand{display:flex;align-items:center;gap:14px;color:var(--navy);font-weight:800;font-size:2.6rem}
-.login-brand .brand-icon{width:58px;height:58px;font-size:1.6rem;border-radius:14px}
-.login-card{width:100%;max-width:480px;border-radius:24px;padding:36px;color:#fff;background:linear-gradient(135deg,#1e3a8a,#3b82f6);box-shadow:0 20px 40px rgba(30,58,138,.25)}
-.login-desc{color:#dbe7fb}
-.login-card .form-control{border-radius:10px;padding:11px 44px 11px 14px}
-.login-card .input-icon{position:absolute;top:50%;right:14px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
-.login-card .btn-eye{pointer-events:auto;background:none;border:0;padding:0;line-height:1;cursor:pointer}
-.login-card .btn-login{width:100%;background:#fff;color:var(--navy);font-weight:700;border-radius:10px;padding:11px}
-.login-card .btn-login:hover{background:#eef4ff}
-.alert-login{display:flex;align-items:center;gap:10px;background:#fee2e2;color:#b91c1c;border:0;border-radius:10px;padding:10px 14px;font-size:.88rem}
-.alert-login.d-none{display:none}
-.login-card .form-control.is-invalid{border:2px solid #ef4444;background-image:none}
-.hint-password{font-size:.8rem;margin-top:6px;color:#fff}
-.hint-password.d-none{display:none}
+body {
+  font-family: var(--sw-font);
+}
 
-/* ===== Layout umum (sidebar, topbar, konten) ===== */
-.sidebar{position:fixed;inset:0 auto 0 0;width:260px;background:var(--navy);display:flex;flex-direction:column;padding:16px;z-index:100}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:1.25rem;margin-bottom:28px}
-.sidebar .nav-link{color:#cbd5f5;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;font-size:.92rem;margin-bottom:6px}
-.sidebar .nav-link:hover{background:rgba(255,255,255,.08);color:#fff}
-.sidebar .nav-link.active{background:var(--blue);color:#fff;font-weight:600}
-.sidebar .logout{margin-top:auto}
-.main{margin-left:260px;min-height:100vh}
-.topbar{background:#fff;border-bottom:1px solid var(--line);padding:16px 28px;display:flex;justify-content:space-between;align-items:center}
-.topbar h1{font-size:1.3rem;font-weight:700;margin:0}
-.topbar p{margin:0;color:var(--muted);font-size:.85rem}
-.avatar{width:40px;height:40px;border-radius:50%;background:#dbeafe;color:var(--navy);font-weight:700;display:grid;place-items:center;font-size:.85rem}
-.btn-icon{width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:10px;display:grid;place-items:center}
-.content{padding:24px 28px}
+/* ===== HALAMAN LOGIN ===== */
 
-/* ===== Kartu, tombol, tabel, badge ===== */
-.card-sw{background:#fff;border:1px solid var(--line);border-radius:14px}
-.card-head{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
-.card-head h2{font-size:1rem;font-weight:600;margin:0}
-.btn-sw{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:600;font-size:.9rem}
-.btn-sw:hover{background:#172e6e;color:#fff}
-.btn-outline-sw{background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-weight:600;font-size:.9rem}
-.table-sw{margin:0;font-size:.88rem}
-.table-sw th{background:#f8fafc;color:var(--muted);font-weight:500;font-size:.8rem;border-bottom:1px solid var(--line);padding:12px 16px;white-space:nowrap}
-.table-sw td{padding:13px 16px;vertical-align:middle}
-.scroll-table{max-height:640px;overflow:auto}
-.scroll-table thead th{position:sticky;top:0;z-index:1}
-.badge-status{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:500}
-.badge-status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.st-tersedia{background:#dcfce7;color:#15803d}
-.st-menipis{background:#fef3c7;color:#b45309}
-.st-habis{background:#fee2e2;color:#b91c1c}
-@media(max-width:991px){.sidebar{position:static;width:100%;flex-direction:row;flex-wrap:wrap}.main{margin-left:0}.brand{margin-bottom:8px}.sidebar .logout{margin-top:0}}
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fafc 0%, #dbeafe 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+  overflow-x: hidden;
+}
 
-/* ===== Layout umum (sidebar, topbar, konten) ===== */
-.sidebar{position:fixed;inset:0 auto 0 0;width:260px;background:var(--navy);display:flex;flex-direction:column;padding:16px;z-index:100}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:1.25rem;margin-bottom:28px}
-.sidebar .nav-link{color:#cbd5f5;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;font-size:.92rem;margin-bottom:6px}
-.sidebar .nav-link .bi{font-size:1.15rem}
-.sidebar .nav-link:hover{background:rgba(255,255,255,.08);color:#fff}
-.sidebar .nav-link.active{background:var(--blue);color:#fff;font-weight:600}
-.sidebar .logout{margin-top:auto}
-.main{margin-left:260px;min-height:100vh}
-.topbar{background:#fff;border-bottom:1px solid var(--line);padding:16px 28px;display:flex;justify-content:space-between;align-items:center}
-.topbar h1{font-size:1.3rem;font-weight:700;margin:0}
-.topbar p{margin:0;color:var(--muted);font-size:.85rem}
-.avatar{width:40px;height:40px;border-radius:50%;background:#dbeafe;color:var(--navy);font-weight:700;display:grid;place-items:center;font-size:.85rem}
-.btn-icon{width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:10px;display:grid;place-items:center}
-.content{padding:24px 28px}
-@media(max-width:991px){.sidebar{position:static;width:100%;flex-direction:row;flex-wrap:wrap}.main{margin-left:0}.brand{margin-bottom:8px}.sidebar .logout{margin-top:0}}
+.login-wrapper {
+  max-width: 520px;
+}
 
-/* ===== Kartu, tombol, tabel, badge ===== */
-.card-sw{background:#fff;border:1px solid var(--line);border-radius:14px}
-.card-head{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
-.card-head h2{font-size:1rem;font-weight:600;margin:0}
-.btn-sw{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:9px 18px;font-weight:600;font-size:.9rem}
-.btn-sw:hover{background:#172e6e;color:#fff}
-.btn-outline-sw{background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:8px;padding:8px 16px;font-weight:600;font-size:.9rem}
-.table-sw{margin:0;font-size:.88rem}
-.table-sw th{background:#f8fafc;color:var(--muted);font-weight:500;font-size:.8rem;border-bottom:1px solid var(--line);padding:12px 16px;white-space:nowrap}
-.table-sw td{padding:13px 16px;vertical-align:middle}
-.scroll-table{max-height:640px;overflow:auto}
-.scroll-table thead th{position:sticky;top:0;z-index:1}
-.badge-status{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:500}
-.badge-status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.st-tersedia{background:#dcfce7;color:#15803d}
-.st-menipis{background:#fef3c7;color:#b45309}
-.st-habis{background:#fee2e2;color:#b91c1c}
+.login-brand {
+  margin-bottom: 32px;
+}
 
-/* ===== Halaman Data Barang ===== */
-.search-box{position:relative}
-.search-box .bi-search{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
-.search-box .form-control{height:40px;padding-left:42px;border:1px solid var(--line);border-radius:8px;font-size:.9rem}
-.select-kategori{height:40px;border:1px solid var(--line);border-radius:8px;font-size:.9rem;color:var(--muted);padding:0 12px 0 40px;background-position:left 14px center}
-#btn_tambah_barang{height:40px;white-space:nowrap}
-#btn_tambah_barang .bi{font-size:1.1rem;vertical-align:-2px}
-.tabel-barang{table-layout:fixed;width:100%}
-.tabel-barang th:nth-child(1){width:15%}
-.tabel-barang th:nth-child(2){width:23.5%}
-.tabel-barang th:nth-child(3){width:15.5%}
-.tabel-barang th:nth-child(4){width:8.5%}
-.tabel-barang th:nth-child(5){width:13.5%}
-.tabel-barang th:nth-child(6){width:13.5%}
-.tabel-barang th:nth-child(7){width:10.5%}
-.tabel-barang td{padding:11px 16px;overflow-wrap:anywhere}
-.aksi-wrap{display:flex;gap:8px}
-.btn-aksi{width:32px;height:32px;border:0;border-radius:8px;display:grid;place-items:center;font-size:1rem;cursor:pointer;padding:0}
-.btn-edit{background:#dbeafe;color:#1e3a8a}
-.btn-edit:hover{background:#bfdbfe}
-.btn-hapus{background:#fee2e2;color:#ef4444}
-.btn-hapus:hover{background:#fecaca}
+.login-logo {
+  width: 58px;
+  height: 58px;
+  background: var(--sw-blue);
+  color: #ffffff;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
 
-/* ===== Dipakai halaman berikutnya (dashboard, notifikasi, modal, tab) ===== */
-.stat{padding:18px 20px;position:relative}
-.stat .label{color:var(--muted);font-size:.85rem}
-.stat .value{font-size:1.9rem;font-weight:700;line-height:1.2}
-.stat .hint{color:var(--muted);font-size:.8rem}
-.stat .ico{position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:1.1rem}
-.ico-blue{background:#dbeafe;color:var(--navy)}
-.ico-green{background:#dcfce7;color:#15803d}
-.ico-amber{background:#fef3c7;color:#b45309}
-.ico-red{background:#fee2e2;color:#b91c1c}
-.legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
-.chart-box{position:relative;height:260px}
-.notif-item{background:#fff;border:1px solid var(--line);border-left:4px solid;border-radius:10px;padding:14px 18px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.notif-habis{border-left-color:#ef4444}
-.notif-menipis{border-left-color:#f59e0b}
-.modal-content{border-radius:16px;border:0}
-.modal-title{font-weight:700}
-.info-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
-.info-row span:first-child{color:var(--muted)}
-.nav-pills .nav-link{color:var(--muted);font-weight:600;border-radius:10px}
-.nav-pills .nav-link.active{background:var(--navy);color:#fff}
+.login-brand-name {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--sw-blue-dark);
+  letter-spacing: 1px;
+}
+
+.login-brand-subtitle {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--sw-text);
+  margin-top: 8px;
+}
+
+.login-brand-company {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--sw-blue);
+}
+
+.login-card {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2c5fc7 55%, #3b82f6 100%);
+  border-radius: 28px;
+  padding: 36px;
+  color: #ffffff;
+  box-shadow: 0 24px 48px rgba(30, 58, 138, 0.25);
+}
+
+.login-card-title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.login-card-desc {
+  color: #dbeafe;
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+.login-card .form-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.login-card .form-control {
+  height: 46px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  padding-right: 44px;
+  font-size: 0.95rem;
+}
+
+.login-card .form-control:focus {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.3);
+}
+
+.input-icon {
+  position: relative;
+}
+
+.input-icon-right {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  color: var(--sw-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.login-hint {
+  color: #dbeafe;
+  font-size: 0.85rem;
+}
+
+.btn-login {
+  height: 46px;
+  background: #ffffff;
+  color: var(--sw-blue-dark);
+  font-weight: 700;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+.btn-login:hover,
+.btn-login:focus {
+  background: #eff6ff;
+  color: var(--sw-blue-dark);
+}
+
+.login-card .alert-danger {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+.login-card .alert-danger.d-flex {
+  display: flex;
+}
+
+/* Layar kecil (HP) */
+@media (max-width: 576px) {
+  .login-brand-name {
+    font-size: 2.2rem;
+  }
+
+  .login-card {
+    padding: 24px;
+  }
+}
