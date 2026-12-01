@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Barang - STOCKWISE</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="app-page">
+
+  <div class="app-layout">
+
+    <aside class="sidebar d-flex flex-column">
+      <div class="sidebar-brand d-flex align-items-center gap-2">
+        <span class="sidebar-logo"><i class="bi bi-box"></i></span>
+        <span class="sidebar-brand-name">STOCKWISE</span>
+      </div>
+
+           <nav class="nav flex-column sidebar-menu">
+        <a class="nav-link" href="index.html#dashboard"><i class="bi bi-grid"></i> Dashboard</a>
+        <a class="nav-link active" href="barang.html"><i class="bi bi-box"></i> Data Barang</a>
+        <a class="nav-link" href="transaksi.html#masuk"><i class="bi bi-box-arrow-in-down"></i> Barang Masuk</a>
+        <a class="nav-link" href="transaksi.html#keluar"><i class="bi bi-box-arrow-up"></i> Barang Keluar</a>
+        <a class="nav-link" href="index.html#notifikasi"><i class="bi bi-bell"></i> Notifikasi Stok</a>
+        <a class="nav-link" href="laporan.html"><i class="bi bi-file-earmark-text"></i> Laporan Persediaan</a>
+      </nav>
+      
+      <div class="sidebar-footer mt-auto">
+        <a class="nav-link" href="login.html" id="btn_logout"><i class="bi bi-box-arrow-left"></i> Logout</a>
+      </div>
+    </aside>
+
+    <div class="app-content">
+
+      <header class="topbar d-flex justify-content-between align-items-center">
+        <div>
+          <h1 class="topbar-title">Data Barang</h1>
+          <p class="topbar-subtitle mb-0">Kelola daftar barang elektronik di gudang</p>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <button type="button" class="btn btn-notif" aria-label="Notifikasi"><i class="bi bi-bell"></i></button>
+          <div class="d-flex align-items-center gap-2">
+            <span class="avatar">BS</span>
+            <div class="lh-sm">
+              <div class="user-name" id="topbar_user_name">Budi Santoso</div>
+              <div class="user-role">Admin Gudang</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-body">
+
+        <div class="row g-2 mb-3">
+          <div class="col-12 col-md">
+            <div class="input-icon">
+              <input type="text" class="form-control" id="cari_barang" name="cari" placeholder="Cari kode atau nama barang...">
+              <i class="bi bi-search input-icon-right"></i>
+            </div>
+          </div>
+          <div class="col-12 col-md-3">
+            <select class="form-select" id="filter_kategori" name="kategori">
+              <option value="">Semua Kategori</option>
+              <option value="Laptop">Laptop</option>
+              <option value="Monitor">Monitor</option>
+              <option value="Aksesori">Aksesori</option>
+              <option value="Printer">Printer</option>
+              <option value="Jaringan">Jaringan</option>
+              <option value="Penyimpanan">Penyimpanan</option>
+              <option value="Proyektor">Proyektor</option>
+              <option value="Audio">Audio</option>
+              <option value="Perangkat Daya">Perangkat Daya</option>
+              <option value="CCTV">CCTV</option>
+              <option value="Perangkat Mobile">Perangkat Mobile</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-auto">
+            <button type="button" class="btn btn-sw-primary w-100" id="btn_tambah_barang" data-bs-toggle="modal" data-bs-target="#modal_tambah_barang">Tambah Barang</button>
+          </div>
+        </div>
+
+        <div class="card sw-card">
+          <div class="card-header sw-card-header">Daftar Inventaris</div>
+          <div class="table-responsive">
+            <table class="table sw-table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Kode Barang</th>
+                  <th>Nama Barang</th>
+                  <th>Kategori</th>
+                  <th>Stok</th>
+                  <th>Stok Minimum</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbody_barang">
+                <tr>
+                  <td>ELK-001</td>
+                  <td>Laptop ASUS Vivobook 14</td>
+                  <td>Laptop</td>
+                  <td>24</td>
+                  <td>5</td>
+                  <td><span class="badge-status status-tersedia">Tersedia</span></td>
+                  <td>
+                    <button type="button" class="btn-aksi btn-edit" aria-label="Edit" data-bs-toggle="modal" data-bs-target="#modal_edit_barang"><i class="bi bi-pencil-square"></i></button>
+                    <button type="button" class="btn-aksi btn-hapus" aria-label="Hapus" data-bs-toggle="modal" data-bs-target="#modal_hapus_barang"><i class="bi bi-trash"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>ELK-002</td>
+                  <td>Monitor LG 24" 24MR400</td>
+                  <td>Monitor</td>
+                  <td>4</td>
+                  <td>8</td>
+                  <td><span class="badge-status status-menipis">Menipis</span></td>
+                  <td>
+                    <button type="button" class="btn-aksi btn-edit" aria-label="Edit" data-bs-toggle="modal" data-bs-target="#modal_edit_barang"><i class="bi bi-pencil-square"></i></button>
+                    <button type="button" class="btn-aksi btn-hapus" aria-label="Hapus" data-bs-toggle="modal" data-bs-target="#modal_hapus_barang"><i class="bi bi-trash"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>ELK-004</td>
+                  <td>Keyboard Logitech K120</td>
+                  <td>Aksesori</td>
+                  <td>0</td>
+                  <td>15</td>
+                  <td><span class="badge-status status-habis">Habis</span></td>
+                  <td>
+                    <button type="button" class="btn-aksi btn-edit" aria-label="Edit" data-bs-toggle="modal" data-bs-target="#modal_edit_barang"><i class="bi bi-pencil-square"></i></button>
+                    <button type="button" class="btn-aksi btn-hapus" aria-label="Hapus" data-bs-toggle="modal" data-bs-target="#modal_hapus_barang"><i class="bi bi-trash"></i></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <div class="modal fade sw-modal" id="modal_tambah_barang" tabindex="-1" aria-labelledby="judul_tambah_barang" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="form_tambah_barang" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title" id="judul_tambah_barang">Tambah Barang</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="kode_barang" class="form-label">Kode Barang</label>
+              <input type="text" class="form-control" id="kode_barang" name="kode_barang" value="ELK-129" readonly>
+            </div>
+            <div class="mb-3">
+              <label for="nama_barang" class="form-label">Nama Barang</label>
+              <input type="text" class="form-control" id="nama_barang" name="nama_barang" placeholder="Masukkan nama barang">
+            </div>
+            <div class="mb-3">
+              <label for="kategori_barang" class="form-label">Kategori</label>
+              <select class="form-select" id="kategori_barang" name="kategori">
+                <option value="">Pilih kategori</option>
+                <option value="Laptop">Laptop</option>
+                <option value="Monitor">Monitor</option>
+                <option value="Aksesori">Aksesori</option>
+                <option value="Printer">Printer</option>
+                <option value="Jaringan">Jaringan</option>
+                <option value="Penyimpanan">Penyimpanan</option>
+                <option value="Proyektor">Proyektor</option>
+                <option value="Audio">Audio</option>
+                <option value="Perangkat Daya">Perangkat Daya</option>
+                <option value="CCTV">CCTV</option>
+                <option value="Perangkat Mobile">Perangkat Mobile</option>
+              </select>
+            </div>
+            <div class="row g-3">
+              <div class="col-6">
+                <label for="stok_barang" class="form-label">Stok</label>
+                <input type="number" class="form-control" id="stok_barang" name="stok" min="0" placeholder="0">
+              </div>
+              <div class="col-6">
+                <label for="stok_minimum_barang" class="form-label">Stok Minimum</label>
+                <input type="number" class="form-control" id="stok_minimum_barang" name="stok_minimum" min="0" placeholder="0">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sw-outline" data-bs-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-sw-primary" id="btn_simpan_barang" data-bs-toggle="modal" data-bs-target="#modal_konfirmasi_tambah">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade sw-modal" id="modal_konfirmasi_tambah" tabindex="-1" aria-labelledby="judul_konfirmasi_tambah" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="judul_konfirmasi_tambah">Konfirmasi Tambah Barang</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <p class="sw-modal-text">Apakah Anda yakin ingin menyimpan data barang berikut?</p>
+          <dl class="sw-detail mb-0">
+            <div class="sw-detail-row"><dt>Kode Barang</dt><dd id="konfirmasi_kode">ELK-129</dd></div>
+            <div class="sw-detail-row"><dt>Nama Barang</dt><dd id="konfirmasi_nama">Laptop Acer Aspire Lite 14</dd></div>
+            <div class="sw-detail-row"><dt>Kategori</dt><dd id="konfirmasi_kategori">Laptop</dd></div>
+            <div class="sw-detail-row"><dt>Jumlah Stok</dt><dd id="konfirmasi_stok">15 unit</dd></div>
+            <div class="sw-detail-row"><dt>Stok Minimum</dt><dd id="konfirmasi_stok_minimum">5 unit</dd></div>
+          </dl>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sw-outline" data-bs-toggle="modal" data-bs-target="#modal_tambah_barang">Kembali</button>
+          <button type="button" class="btn btn-sw-primary" id="btn_ya_simpan" data-bs-toggle="modal" data-bs-target="#modal_berhasil_tambah">Ya, Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade sw-modal" id="modal_berhasil_tambah" tabindex="-1" aria-labelledby="judul_berhasil_tambah" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content text-center">
+        <div class="modal-body py-4">
+          <div class="sw-success-icon"><i class="bi bi-check-lg"></i></div>
+          <h2 class="modal-title mb-2" id="judul_berhasil_tambah">Berhasil Disimpan</h2>
+          <p class="sw-modal-text mb-4">Data barang berhasil ditambahkan.</p>
+          <button type="button" class="btn btn-sw-primary w-100" data-bs-dismiss="modal">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade sw-modal" id="modal_edit_barang" tabindex="-1" aria-labelledby="judul_edit_barang" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="form_edit_barang" novalidate>
+          <input type="hidden" id="edit_id_barang" name="id">
+          <div class="modal-header">
+            <h2 class="modal-title" id="judul_edit_barang">Edit Barang</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="edit_kode_barang" class="form-label">Kode Barang</label>
+              <input type="text" class="form-control" id="edit_kode_barang" name="kode_barang" value="ELK-002" readonly>
+            </div>
+            <div class="mb-3">
+              <label for="edit_nama_barang" class="form-label">Nama Barang</label>
+              <input type="text" class="form-control" id="edit_nama_barang" name="nama_barang" value="Monitor LG 24&quot; 24MR400">
+            </div>
+            <div class="mb-3">
+              <label for="edit_kategori_barang" class="form-label">Kategori</label>
+              <select class="form-select" id="edit_kategori_barang" name="kategori">
+                <option value="">Pilih kategori</option>
+                <option value="Laptop">Laptop</option>
+                <option value="Monitor" selected>Monitor</option>
+                <option value="Aksesori">Aksesori</option>
+                <option value="Printer">Printer</option>
+                <option value="Jaringan">Jaringan</option>
+                <option value="Penyimpanan">Penyimpanan</option>
+                <option value="Proyektor">Proyektor</option>
+                <option value="Audio">Audio</option>
+                <option value="Perangkat Daya">Perangkat Daya</option>
+                <option value="CCTV">CCTV</option>
+                <option value="Perangkat Mobile">Perangkat Mobile</option>
+              </select>
+            </div>
+            <div class="row g-3">
+              <div class="col-6">
+                <label for="edit_stok_barang" class="form-label">Stok</label>
+                <input type="number" class="form-control" id="edit_stok_barang" name="stok" min="0" value="4">
+              </div>
+              <div class="col-6">
+                <label for="edit_stok_minimum_barang" class="form-label">Stok Minimum</label>
+                <input type="number" class="form-control" id="edit_stok_minimum_barang" name="stok_minimum" min="0" value="8">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sw-outline" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-sw-primary" id="btn_simpan_perubahan">Simpan Perubahan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade sw-modal" id="modal_hapus_barang" tabindex="-1" aria-labelledby="judul_hapus_barang" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="judul_hapus_barang">Hapus Barang?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <p class="sw-modal-text mb-0">Barang "<span id="hapus_nama">Monitor LG 24" 24MR400</span>" (<span id="hapus_kode">ELK-002</span>) akan dihapus permanen. Tindakan ini tidak dapat dibatalkan.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sw-outline" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-sw-danger" id="btn_ya_hapus">Ya, Hapus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/barang.js"></script>
+</body>
+</html>
