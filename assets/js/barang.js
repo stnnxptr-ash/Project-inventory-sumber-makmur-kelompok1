@@ -183,7 +183,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.getElementById("btn_ya_simpan")
         .addEventListener("click", async function () {
-
+            const btn = this;
+            btn.disabled = true; // Proteksi klik ganda
             const data = new FormData(formTambah);
 
             try {
