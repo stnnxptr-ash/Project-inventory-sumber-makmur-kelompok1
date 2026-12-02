@@ -84,9 +84,12 @@ CREATE TABLE IF NOT EXISTS `users` (
   `username` varchar(50) NOT NULL,
   `PASSWORD` varchar(255) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- Dumping data for table db_inventori.users: ~0 rows (approximately)
+-- Dumping data for table db_inventori.users: ~2 rows (approximately)
+INSERT INTO `users` (`id`, `username`, `PASSWORD`) VALUES
+	(1, 'admin', 'admin123'),
+	(2, 'admin', 'admin123');
 
 /*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
