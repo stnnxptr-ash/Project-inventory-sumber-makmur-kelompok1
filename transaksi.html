@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transaksi Barang - STOCKWISE</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="app-page">
+
+  <div class="app-layout">
+
+    <aside class="sidebar d-flex flex-column">
+      <div class="sidebar-brand d-flex align-items-center gap-2">
+        <span class="sidebar-logo"><i class="bi bi-box"></i></span>
+        <span class="sidebar-brand-name">STOCKWISE</span>
+      </div>
+            <nav class="nav flex-column sidebar-menu">
+        <a class="nav-link" href="index.html#dashboard"><i class="bi bi-grid"></i> Dashboard</a>
+        <a class="nav-link" href="barang.html"><i class="bi bi-box"></i> Data Barang</a>
+        <a class="nav-link nav-masuk" href="transaksi.html#masuk"><i class="bi bi-box-arrow-in-down"></i> Barang Masuk</a>
+        <a class="nav-link nav-keluar" href="transaksi.html#keluar"><i class="bi bi-box-arrow-up"></i> Barang Keluar</a>
+        <a class="nav-link" href="index.html#notifikasi"><i class="bi bi-bell"></i> Notifikasi Stok</a>
+        <a class="nav-link" href="laporan.html"><i class="bi bi-file-earmark-text"></i> Laporan Persediaan</a>
+      </nav>
+      <div class="sidebar-footer mt-auto">
+        <a class="nav-link" href="login.html" id="btn_logout"><i class="bi bi-box-arrow-left"></i> Logout</a>
+      </div>
+    </aside>
+
+    <div class="app-content">
+
+      <section class="sw-section" id="masuk">
+        <header class="topbar d-flex justify-content-between align-items-center">
+          <div>
+            <h1 class="topbar-title">Barang Masuk</h1>
+            <p class="topbar-subtitle mb-0">Catat dan pantau penerimaan barang</p>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <button type="button" class="btn btn-notif" aria-label="Notifikasi"><i class="bi bi-bell"></i></button>
+            <div class="d-flex align-items-center gap-2">
+              <span class="avatar">BS</span>
+              <div class="lh-sm">
+                <div class="user-name">Budi Santoso</div>
+                <div class="user-role">Admin Gudang</div>
+              </div>
+            </div>
+          </div>
+        </header>
+        <main class="page-body">
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Transaksi Bulan Ini</div><div class="sw-stat-value" id="masuk_transaksi_bulan">18</div><div class="sw-stat-note">November 2026</div></div></div>
+            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Total Unit Masuk</div><div class="sw-stat-value" id="masuk_total_unit">246</div><div class="sw-stat-note">November 2026</div></div></div>
+            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Transaksi Hari Ini</div><div class="sw-stat-value" id="masuk_transaksi_hari">3</div><div class="sw-stat-note">26 November 2026</div></div></div>
+          </div>
+          <div class="card sw-card">
+            <div class="card-header sw-card-header d-flex justify-content-between align-items-center">
+              <span>Riwayat Barang Masuk</span>
+              <button type="button" class="btn btn-sw-primary" id="btn_tambah_masuk" data-bs-toggle="modal" data-bs-target="#modal_tambah_masuk">Tambah Barang Masuk</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table sw-table align-middle mb-0">
+                <thead>
+                  <tr><th>No. Transaksi</th><th>Tanggal</th><th>Kode</th><th>Nama Barang</th><th>Jumlah</th><th>Catatan</th></tr>
+                </thead>
+                <tbody id="tbody_barang_masuk">
+                  <tr><td>BM-2611-018</td><td>26 Nov 2026</td><td>ELK-007</td><td>SSD Kingston NV2 500GB</td><td>40</td><td>Pengiriman distributor</td></tr>
+                  <tr><td>BM-2611-017</td><td>26 Nov 2026</td><td>ELK-003</td><td>Mouse Logitech M185</td><td>50</td><td>Restok bulanan</td></tr>
+                  <tr><td>BM-2611-016</td><td>26 Nov 2026</td><td>ELK-005</td><td>Printer Epson L3250</td><td>8</td><td>Pesanan PO-1126</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </section>
+
+      <section class="sw-section" id="keluar">
+        <header class="topbar d-flex justify-content-between align-items-center">
+          <div>
+            <h1 class="topbar-title">Barang Keluar</h1>
+            <p class="topbar-subtitle mb-0">Catat dan pantau pengeluaran barang</p>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <button type="button" class="btn btn-notif" aria-label="Notifikasi"><i class="bi bi-bell"></i></button>
+            <div class="d-flex align-items-center gap-2">
+              <span class="avatar">BS</span>
+              <div class="lh-sm">
+                <div class="user-name">Budi Santoso</div>
+                <div class="user-role">Admin Gudang</div>
+              </div>
+            </div>
+          </div>
+        </header>
+        <main class="page-body">
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Transaksi Bulan Ini</div><div class="sw-stat-value" id="keluar_transaksi_bulan">27</div><div class="sw-stat-note">November 2026</div></div></div>
+            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Total Unit Keluar</div><div class="sw-stat-value" id="keluar_total_unit">189</div><div class="sw-stat-note">November 2026</div></div></div>
+            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Transaksi Hari Ini</div><div class="sw-stat-value" id="keluar_transaksi_hari">4</div><div class="sw-stat-note">26 November 2026</div></div></div>
+          </div>
+          <div class="card sw-card">
+            <div class="card-header sw-card-header d-flex justify-content-between align-items-center">
+              <span>Riwayat Barang Keluar</span>
+              <button type="button" class="btn btn-sw-primary" id="btn_tambah_keluar" data-bs-toggle="modal" data-bs-target="#modal_tambah_keluar">Tambah Barang Keluar</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table sw-table align-middle mb-0">
+                <thead>
+                  <tr><th>No. Transaksi</th><th>Tanggal</th><th>Kode</th><th>Nama Barang</th><th>Jumlah</th><th>Catatan</th></tr>
+                </thead>
+                <tbody id="tbody_barang_keluar">
+                  <tr><td>BK-2611-027</td><td>26 Nov 2026</td><td>ELK-001</td><td>Laptop ASUS Vivobook 14</td><td>2</td><td>Divisi Keuangan</td></tr>
+                  <tr><td>BK-2611-026</td><td>26 Nov 2026</td><td>ELK-003</td><td>Mouse Logitech M185</td><td>12</td><td>Divisi Pemasaran</td></tr>
+                  <tr><td>BK-2611-025</td><td>26 Nov 2026</td><td>ELK-007</td><td>SSD Kingston NV2 500GB</td><td>5</td><td>Upgrade komputer kantor</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="modal fade sw-modal" id="modal_tambah_masuk" tabindex="-1" aria-labelledby="judul_tambah_masuk" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="form_tambah_masuk" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title" id="judul_tambah_masuk">Tambah Barang Masuk</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="masuk_pilih_barang" class="form-label">Pilih Barang</label>
+              <select class="form-select" id="masuk_pilih_barang" name="kode_barang">
+                <option value="">Pilih barang</option>
+                <option value="ELK-001">ELK-001 - Laptop ASUS Vivobook 14</option>
+                <option value="ELK-002" selected>ELK-002 - Monitor LG 24" 24MR400</option>
+                <option value="ELK-003">ELK-003 - Mouse Logitech M185</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="masuk_jumlah" class="form-label">Jumlah Barang</label>
+              <input type="number" class="form-control" id="masuk_jumlah" name="jumlah" min="1" placeholder="0">
+            </div>
+            <div class="mb-3">
+              <label for="masuk_tanggal" class="form-label">Tanggal Masuk</label>
+              <input type="date" class="form-control" id="masuk_tanggal" name="tanggal" value="2026-11-26">
+            </div>
+            <div class="mb-3">
+              <label for="masuk_catatan" class="form-label">Catatan</label>
+              <input type="text" class="form-control" id="masuk_catatan" name="catatan" placeholder="Contoh: Pengiriman distributor">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sw-outline" data-bs-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-sw-primary" id="btn_simpan_masuk" data-bs-toggle="modal" data-bs-target="#modal_konfirmasi_masuk">Simpan Transaksi</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade sw-modal" id="modal_konfirmasi_masuk" tabindex="-1" aria-labelledby="judul_konfirmasi_masuk" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="judul_konfirmasi_masuk">Konfirmasi Barang Masuk</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <p class="sw-modal-text">Apakah Anda yakin ingin menyimpan transaksi barang masuk ini?</p>
+          <dl class="sw-detail mb-0">
+            <div class="sw-detail-row"><dt>Nama Barang</dt><dd id="konfirmasi_masuk_nama">Monitor LG 24" 24MR400</dd></div>
+            <div class="sw-detail-row"><dt>Jumlah Barang Masuk</dt><dd id="konfirmasi_masuk_jumlah">10 unit</dd></div>
+            <div class="sw-detail-row"><dt>Tanggal Transaksi</dt><dd id="konfirmasi_masuk_tanggal">26 November 2026</dd></div>
+            <div class="sw-detail-row"><dt>Keterangan</dt><dd id="konfirmasi_masuk_catatan">Pengiriman distributor</dd></div>
+          </dl>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sw-outline" data-bs-toggle="modal" data-bs-target="#modal_tambah_masuk">Kembali</button>
+          <button type="button" class="btn btn-sw-primary" id="btn_ya_simpan_masuk" data-bs-toggle="modal" data-bs-target="#modal_berhasil_masuk">Ya, Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade sw-modal" id="modal_berhasil_masuk" tabindex="-1" aria-labelledby="judul_berhasil_masuk" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content text-center">
+        <div class="modal-body py-4">
+          <div class="sw-success-icon"><i class="bi bi-check-lg"></i></div>
+          <h2 class="modal-title mb-2" id="judul_berhasil_masuk">Berhasil Disimpan</h2>
+          <p class="sw-modal-text mb-4">Transaksi barang masuk berhasil disimpan.</p>
+          <button type="button" class="btn btn-sw-primary w-100" data-bs-dismiss="modal">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade sw-modal" id="modal_tambah_keluar" tabindex="-1" aria-labelledby="judul_tambah_keluar" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="form_tambah_keluar" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title" id="judul_tambah_keluar">Tambah Barang Keluar</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="keluar_pilih_barang" class="form-label">Pilih Barang</label>
+              <select class="form-select" id="keluar_pilih_barang" name="kode_barang">
+                <option value="">Pilih barang</option>
+                <option value="ELK-001">ELK-001 - Laptop ASUS Vivobook 14</option>
+                <option value="ELK-002" selected>ELK-002 - Monitor LG 24" 24MR400</option>
+                <option value="ELK-003">ELK-003 - Mouse Logitech M185</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="keluar_stok_tersedia" class="form-label">Stok Tersedia</label>
+              <input type="text" class="form-control" id="keluar_stok_tersedia" name="stok_tersedia" value="4 unit" readonly>
+            </div>
+            <div class="mb-3">
+              <label for="keluar_jumlah" class="form-label">Jumlah Barang Keluar</label>
+              <input type="number" class="form-control" id="keluar_jumlah" name="jumlah" min="1" placeholder="0">
+              <div class="form-text" id="keluar_jumlah_hint">Maksimal 4 unit</div>
+              <div class="sw-field-error d-none" id="keluar_jumlah_error">Jumlah keluar melebihi stok yang tersedia (4 unit).</div>
+            </div>
+            <div class="mb-3">
+              <label for="keluar_tanggal" class="form-label">Tanggal Keluar</label>
+              <input type="date" class="form-control" id="keluar_tanggal" name="tanggal" value="2026-11-26">
+            </div>
+            <div class="mb-3">
+              <label for="keluar_catatan" class="form-label">Catatan</label>
+              <input type="text" class="form-control" id="keluar_catatan" name="catatan" placeholder="Contoh: Divisi IT">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sw-outline" data-bs-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-sw-primary" id="btn_simpan_keluar" data-bs-toggle="modal" data-bs-target="#modal_konfirmasi_keluar">Simpan Transaksi</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade sw-modal" id="modal_konfirmasi_keluar" tabindex="-1" aria-labelledby="judul_konfirmasi_keluar" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="judul_konfirmasi_keluar">Konfirmasi Barang Keluar</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <p class="sw-modal-text">Apakah Anda yakin ingin menyimpan transaksi barang keluar ini?</p>
+          <dl class="sw-detail mb-0">
+            <div class="sw-detail-row"><dt>Nama Barang</dt><dd id="konfirmasi_keluar_nama">Monitor LG 24" 24MR400</dd></div>
+            <div class="sw-detail-row"><dt>Jumlah Barang Keluar</dt><dd id="konfirmasi_keluar_jumlah">2 unit</dd></div>
+            <div class="sw-detail-row"><dt>Stok Sebelum Transaksi</dt><dd id="konfirmasi_keluar_stok_sebelum">4 unit</dd></div>
+            <div class="sw-detail-row"><dt>Perkiraan Sisa Stok</dt><dd id="konfirmasi_keluar_sisa">2 unit</dd></div>
+          </dl>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sw-outline" data-bs-toggle="modal" data-bs-target="#modal_tambah_keluar">Kembali</button>
+          <button type="button" class="btn btn-sw-primary" id="btn_ya_simpan_keluar" data-bs-toggle="modal" data-bs-target="#modal_berhasil_keluar">Ya, Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade sw-modal" id="modal_berhasil_keluar" tabindex="-1" aria-labelledby="judul_berhasil_keluar" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content text-center">
+        <div class="modal-body py-4">
+          <div class="sw-success-icon"><i class="bi bi-check-lg"></i></div>
+          <h2 class="modal-title mb-2" id="judul_berhasil_keluar">Berhasil Disimpan</h2>
+          <p class="sw-modal-text mb-4">Transaksi barang keluar berhasil disimpan.</p>
+          <button type="button" class="btn btn-sw-primary w-100" data-bs-dismiss="modal">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan Persediaan - STOCKWISE</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="app-page">
+
+  <div class="app-layout">
+
+    <aside class="sidebar d-flex flex-column">
+      <div class="sidebar-brand d-flex align-items-center gap-2">
+        <span class="sidebar-logo"><i class="bi bi-box"></i></span>
+        <span class="sidebar-brand-name">STOCKWISE</span>
+      </div>
+      <nav class="nav flex-column sidebar-menu">
+        <a class="nav-link" href="index.html#dashboard"><i class="bi bi-grid"></i> Dashboard</a>
+        <a class="nav-link" href="barang.html"><i class="bi bi-box"></i> Data Barang</a>
+        <a class="nav-link" href="transaksi.html#masuk"><i class="bi bi-box-arrow-in-down"></i> Barang Masuk</a>
+        <a class="nav-link" href="transaksi.html#keluar"><i class="bi bi-box-arrow-up"></i> Barang Keluar</a>
+        <a class="nav-link" href="index.html#notifikasi"><i class="bi bi-bell"></i> Notifikasi Stok</a>
+        <a class="nav-link active" href="laporan.html"><i class="bi bi-file-earmark-text"></i> Laporan Persediaan</a>
+      </nav>
+      <div class="sidebar-footer mt-auto">
+        <a class="nav-link" href="login.html" id="btn_logout"><i class="bi bi-box-arrow-left"></i> Logout</a>
+      </div>
+    </aside>
+
+    <div class="app-content">
+
+      <header class="topbar d-flex justify-content-between align-items-center">
+        <div>
+          <h1 class="topbar-title">Laporan Persediaan</h1>
+          <p class="topbar-subtitle mb-0">Rekap persediaan berdasarkan periode dan kategori</p>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <button type="button" class="btn btn-notif" aria-label="Notifikasi"><i class="bi bi-bell"></i></button>
+          <div class="d-flex align-items-center gap-2">
+            <span class="avatar">BS</span>
+            <div class="lh-sm"><div class="user-name">Budi Santoso</div><div class="user-role">Admin Gudang</div></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-body">
+
+        <form id="form_filter_laporan" class="row g-2 align-items-end mb-3" novalidate>
+          <div class="col-12 col-md">
+            <label for="tanggal_mulai" class="form-label sw-filter-label">Tanggal Mulai</label>
+            <input type="date" class="form-control" id="tanggal_mulai" name="tanggal_mulai" value="2026-11-01">
+          </div>
+          <div class="col-12 col-md">
+            <label for="tanggal_akhir" class="form-label sw-filter-label">Tanggal Akhir</label>
+            <input type="date" class="form-control" id="tanggal_akhir" name="tanggal_akhir" value="2026-11-26">
+          </div>
+          <div class="col-12 col-md">
+            <label for="kategori_laporan" class="form-label sw-filter-label">Kategori</label>
+            <select class="form-select" id="kategori_laporan" name="kategori">
+              <option value="">Semua Kategori</option>
+              <option value="Laptop">Laptop</option>
+              <option value="Monitor">Monitor</option>
+              <option value="Aksesori">Aksesori</option>
+              <option value="Printer">Printer</option>
+              <option value="Jaringan">Jaringan</option>
+              <option value="Penyimpanan">Penyimpanan</option>
+              <option value="Proyektor">Proyektor</option>
+              <option value="Audio">Audio</option>
+              <option value="Perangkat Daya">Perangkat Daya</option>
+              <option value="CCTV">CCTV</option>
+              <option value="Perangkat Mobile">Perangkat Mobile</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-auto">
+            <button type="submit" class="btn btn-sw-outline w-100" id="btn_terapkan_filter">Terapkan Filter</button>
+          </div>
+          <div class="col-12 col-md-auto">
+            <button type="button" class="btn btn-sw-primary w-100" id="btn_cetak_laporan" data-bs-toggle="modal" data-bs-target="#modal_cetak_laporan">Cetak Laporan</button>
+          </div>
+        </form>
+
+        <div class="row g-3 mb-3">
+          <div class="col-12 col-md-6">
+            <div class="sw-stat">
+              <div class="sw-stat-label">Ringkasan Barang Masuk</div>
+              <div class="sw-stat-value"><span id="laporan_total_masuk">246</span> unit</div>
+              <div class="sw-stat-note"><span id="laporan_transaksi_masuk">18</span> transaksi dalam periode</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="sw-stat">
+              <div class="sw-stat-label">Ringkasan Barang Keluar</div>
+              <div class="sw-stat-value"><span id="laporan_total_keluar">189</span> unit</div>
+              <div class="sw-stat-note"><span id="laporan_transaksi_keluar">27</span> transaksi dalam periode</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card sw-card">
+          <div class="card-header sw-card-header">Tabel Laporan Persediaan</div>
+          <div class="table-responsive">
+            <table class="table sw-table align-middle mb-0">
+              <thead>
+                <tr><th>Kode</th><th>Nama Barang</th><th>Kategori</th><th>Stok Awal</th><th>Masuk</th><th>Keluar</th><th>Stok Akhir</th><th>Status</th></tr>
+              </thead>
+              <tbody id="tbody_laporan">
+                <tr><td>ELK-001</td><td>Laptop ASUS Vivobook 14</td><td>Laptop</td><td>16</td><td>10</td><td>2</td><td>24</td><td><span class="badge-status status-tersedia">Tersedia</span></td></tr>
+                <tr><td>ELK-002</td><td>Monitor LG 24" 24MR400</td><td>Monitor</td><td>7</td><td>0</td><td>3</td><td>4</td><td><span class="badge-status status-menipis">Menipis</span></td></tr>
+                <tr><td>ELK-004</td><td>Keyboard Logitech K120</td><td>Aksesori</td><td>6</td><td>0</td><td>6</td><td>0</td><td><span class="badge-status status-habis">Habis</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <div class="modal fade sw-modal" id="modal_cetak_laporan" tabindex="-1" aria-labelledby="judul_cetak_laporan" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="judul_cetak_laporan">Cetak Laporan</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <p class="sw-modal-text mb-0">Laporan persediaan periode 1–26 November 2026, semua kategori, siap dicetak.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sw-outline" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-sw-primary" id="btn_ya_cetak">Cetak</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
