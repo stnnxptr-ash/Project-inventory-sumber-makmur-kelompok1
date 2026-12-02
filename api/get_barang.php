@@ -3,8 +3,8 @@
 require_once 'config.php';
 
 // 2. Tangkap parameter opsional untuk filter & pencarian
-$kategori = $_GET['kategori'] ?? '';
-$cari     = $_GET['cari'] ?? '';
+$kategori = trim($_GET['kategori'] ?? '');
+$cari     = trim($_GET['cari'] ?? '');
 
 // 3. Query SQL gabungan tabel barang dan kategori
 $sql = "SELECT b.id, b.kode_barang, b.nama_barang, b.stok, b.stok_minimum, k.nama_kategori 
@@ -12,25 +12,64 @@ $sql = "SELECT b.id, b.kode_barang, b.nama_barang, b.stok, b.stok_minimum, k.nam
         JOIN kategori k ON b.kategori_id = k.id 
         WHERE 1=1";
 
-if (!empty($cari)) {
-    $cari_clean = mysqli_real_escape_string($conn, $cari);
-    $sql .= " AND (b.nama_barang LIKE '%$cari_clean%' OR b.kode_barang LIKE '%$cari_clean%')";
+$types  = "";
+$params = [];
+
+if ($cari !== '') {
+    $sql .= " AND (b.nama_barang LIKE ? OR b.kode_barang LIKE ?)";
+    $cari_like = "%" . $cari . "%";
+    $types    .= "ss";
+    $params[]  = $cari_like;
+    $params[]  = $cari_like;
 }
 
-if (!empty($kategori)) {
-    $kat_clean = mysqli_real_escape_string($conn, $kategori);
-    $sql .= " AND k.nama_kategori = '$kat_clean'";
+if ($kategori !== '') {
+    $sql .= " AND k.nama_kategori = ?";
+    $types   .= "s";
+    $params[] = $kategori;
 }
 
 $sql .= " ORDER BY b.id DESC";
-$result = mysqli_query($conn, $sql);
+
+$stmt = mysqli_prepare($conn, $sql);
+if (!$stmt) {
+    echo json_encode([
+        "status"  => "error",
+        "message" => "Gagal menyiapkan query barang: " . mysqli_error($conn),
+        "data"    => []
+    ]);
+    exit();
+}
+
+if ($types !== "") {
+    mysqli_stmt_bind_param($stmt, $types, ...$params);
+}
+
+if (!mysqli_stmt_execute($stmt)) {
+    echo json_encode([
+        "status"  => "error",
+        "message" => "Gagal mengambil data barang: " . mysqli_stmt_error($stmt),
+        "data"    => []
+    ]);
+    mysqli_stmt_close($stmt);
+    exit();
+}
+
+mysqli_stmt_bind_result($stmt, $id, $kode_barang, $nama_barang, $stok, $stok_minimum, $nama_kategori);
 
 $data_barang = [];
-if ($result) {
-    while ($row = mysqli_fetch_assoc($result)) {
-        $data_barang[] = $row;
-    }
+while (mysqli_stmt_fetch($stmt)) {
+    $data_barang[] = [
+        "id"            => $id,
+        "kode_barang"   => $kode_barang,
+        "nama_barang"   => $nama_barang,
+        "stok"          => $stok,
+        "stok_minimum"  => $stok_minimum,
+        "nama_kategori" => $nama_kategori
+    ];
 }
+
+mysqli_stmt_close($stmt);
 
 // 4. Kirim respon JSON baku
 echo json_encode([

@@ -155,15 +155,15 @@
           <div class="modal-body">
             <div class="mb-3">
               <label for="kode_barang" class="form-label">Kode Barang</label>
-              <input type="text" class="form-control" id="kode_barang" name="kode_barang" value="ELK-129" readonly>
+              <input type="text" class="form-control" id="kode_barang" name="kode_barang" value="ELK-001" readonly required>
             </div>
             <div class="mb-3">
               <label for="nama_barang" class="form-label">Nama Barang</label>
-              <input type="text" class="form-control" id="nama_barang" name="nama_barang" placeholder="Masukkan nama barang">
+              <input type="text" class="form-control" id="nama_barang" name="nama_barang" placeholder="Masukkan nama barang" required>
             </div>
             <div class="mb-3">
               <label for="kategori_barang" class="form-label">Kategori</label>
-              <select class="form-select" id="kategori_barang" name="kategori">
+              <select class="form-select" id="kategori_barang" name="kategori" required>
                 <option value="">Pilih kategori</option>
                 <option value="Laptop">Laptop</option>
                 <option value="Monitor">Monitor</option>
@@ -181,17 +181,17 @@
             <div class="row g-3">
               <div class="col-6">
                 <label for="stok_barang" class="form-label">Stok</label>
-                <input type="number" class="form-control" id="stok_barang" name="stok" min="0" placeholder="0">
+                <input type="number" class="form-control" id="stok_barang" name="stok" min="0" step="1" placeholder="0" required>
               </div>
               <div class="col-6">
                 <label for="stok_minimum_barang" class="form-label">Stok Minimum</label>
-                <input type="number" class="form-control" id="stok_minimum_barang" name="stok_minimum" min="0" placeholder="0">
+                <input type="number" class="form-control" id="stok_minimum_barang" name="stok_minimum" min="0" step="1" placeholder="0" required>
               </div>
             </div>
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-sw-outline" data-bs-dismiss="modal">Batal</button>
-            <button type="button" class="btn btn-sw-primary" id="btn_simpan_barang" data-bs-toggle="modal" data-bs-target="#modal_konfirmasi_tambah">Simpan</button>
+            <button type="button" class="btn btn-sw-primary" id="btn_simpan_barang">Simpan</button>
           </div>
         </form>
       </div>
@@ -217,7 +217,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-sw-outline" data-bs-toggle="modal" data-bs-target="#modal_tambah_barang">Kembali</button>
-          <button type="button" class="btn btn-sw-primary" id="btn_ya_simpan" data-bs-toggle="modal" data-bs-target="#modal_berhasil_tambah">Ya, Simpan</button>
+          <button type="button" class="btn btn-sw-primary" id="btn_ya_simpan">Ya, Simpan</button>
         </div>
       </div>
     </div>
@@ -248,15 +248,15 @@
           <div class="modal-body">
             <div class="mb-3">
               <label for="edit_kode_barang" class="form-label">Kode Barang</label>
-              <input type="text" class="form-control" id="edit_kode_barang" name="kode_barang" value="ELK-002" readonly>
+              <input type="text" class="form-control" id="edit_kode_barang" name="kode_barang" value="ELK-002" readonly required>
             </div>
             <div class="mb-3">
               <label for="edit_nama_barang" class="form-label">Nama Barang</label>
-              <input type="text" class="form-control" id="edit_nama_barang" name="nama_barang" value="Monitor LG 24&quot; 24MR400">
+              <input type="text" class="form-control" id="edit_nama_barang" name="nama_barang" value="Monitor LG 24&quot; 24MR400" required>
             </div>
             <div class="mb-3">
               <label for="edit_kategori_barang" class="form-label">Kategori</label>
-              <select class="form-select" id="edit_kategori_barang" name="kategori">
+              <select class="form-select" id="edit_kategori_barang" name="kategori" required>
                 <option value="">Pilih kategori</option>
                 <option value="Laptop">Laptop</option>
                 <option value="Monitor" selected>Monitor</option>
@@ -274,11 +274,11 @@
             <div class="row g-3">
               <div class="col-6">
                 <label for="edit_stok_barang" class="form-label">Stok</label>
-                <input type="number" class="form-control" id="edit_stok_barang" name="stok" min="0" value="4">
+                <input type="number" class="form-control" id="edit_stok_barang" name="stok" min="0" step="1" value="4" required>
               </div>
               <div class="col-6">
                 <label for="edit_stok_minimum_barang" class="form-label">Stok Minimum</label>
-                <input type="number" class="form-control" id="edit_stok_minimum_barang" name="stok_minimum" min="0" value="8">
+                <input type="number" class="form-control" id="edit_stok_minimum_barang" name="stok_minimum" min="0" step="1" value="8" required>
               </div>
             </div>
           </div>

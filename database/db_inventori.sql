@@ -74,9 +74,21 @@ CREATE TABLE IF NOT EXISTS `kategori` (
   `id` int NOT NULL AUTO_INCREMENT,
   `nama_kategori` varchar(100) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- Dumping data for table db_inventori.kategori: ~0 rows (approximately)
+-- Dumping data for table db_inventori.kategori: ~11 rows (approximately)
+INSERT IGNORE INTO `kategori` (`id`, `nama_kategori`) VALUES
+	(1, 'Laptop'),
+	(2, 'Monitor'),
+	(3, 'Aksesori'),
+	(4, 'Printer'),
+	(5, 'Jaringan'),
+	(6, 'Penyimpanan'),
+	(7, 'Proyektor'),
+	(8, 'Audio'),
+	(9, 'Perangkat Daya'),
+	(10, 'CCTV'),
+	(11, 'Perangkat Mobile');
 
 -- Dumping structure for table db_inventori.users
 CREATE TABLE IF NOT EXISTS `users` (

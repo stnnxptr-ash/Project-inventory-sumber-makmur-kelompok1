@@ -24,6 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
         event.preventDefault();
 
         alertBox.classList.add("d-none");
+        alertBox.classList.remove("d-flex");
 
         const data = new FormData(form);
 
@@ -38,22 +39,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const hasil = await response.json();
 
-            if (hasil.status === "success") {
-                localStorage.setItem("nama_admin", hasil.data.nama);
-                localStorage.setItem("role_admin", hasil.data.role);
+            if (hasil.status === "success" && hasil.data) {
+                localStorage.setItem("user_id", String(hasil.data.id));
+                localStorage.setItem("username_admin", hasil.data.username);
+                localStorage.removeItem("nama_admin");
+                localStorage.removeItem("role_admin");
 
                 window.location.href = "index.html";
+                return;
             } else {
-                alertText.textContent = hasil.message;
+                alertText.textContent = hasil.message || "Username atau password salah.";
                 alertBox.classList.remove("d-none");
+                alertBox.classList.add("d-flex");
             }
 
         } catch (error) {
             alertText.textContent = "Gagal menghubungkan ke server.";
             alertBox.classList.remove("d-none");
+            alertBox.classList.add("d-flex");
+        } finally {
+            tombol.disabled = false;
+            tombol.textContent = "Login";
         }
-
-        tombol.disabled = false;
-        tombol.textContent = "Login";
     });
 });

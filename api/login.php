@@ -17,18 +17,39 @@ if (empty($username) || empty($password)) {
 }
 
 // 4. Cek akun ke tabel users di MariaDB
-$query  = "SELECT id, username, password, nama, role FROM users WHERE username = '$username' LIMIT 1";
-$result = mysqli_query($conn, $query);
-$user   = mysqli_fetch_assoc($result);
+$stmt = mysqli_prepare($conn, "SELECT id, username, PASSWORD AS password FROM users WHERE username = ? LIMIT 1");
+if (!$stmt) {
+    echo json_encode([
+        "status"  => "error",
+        "message" => "Gagal menyiapkan query login: " . mysqli_error($conn),
+        "data"    => null
+    ]);
+    exit();
+}
+
+mysqli_stmt_bind_param($stmt, "s", $username);
+if (!mysqli_stmt_execute($stmt)) {
+    echo json_encode([
+        "status"  => "error",
+        "message" => "Gagal memeriksa akun: " . mysqli_stmt_error($stmt),
+        "data"    => null
+    ]);
+    mysqli_stmt_close($stmt);
+    exit();
+}
+
+mysqli_stmt_bind_result($stmt, $user_id, $user_name, $user_password);
+$found = mysqli_stmt_fetch($stmt);
+mysqli_stmt_close($stmt);
 
 // 5. Verifikasi password & kembalikan respon JSON baku
-if ($user && $password === $user['password']) {
+if ($found && $password === $user_password) {
     echo json_encode([
         "status"  => "success",
         "message" => "Login berhasil",
         "data"    => [
-            "nama" => $user['nama'],
-            "role" => $user['role']
+            "id"       => (int)$user_id,
+            "username" => $user_name
         ]
     ]);
 } else {
