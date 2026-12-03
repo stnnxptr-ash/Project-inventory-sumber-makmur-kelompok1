@@ -1,0 +1,7 @@
+# Konfigurasi lokal dapat berisi kredensial tiap anggota.
+/api/config.local.php
+
+# Berkas sistem operasi yang tidak diperlukan proyek.
+Thumbs.db
+desktop.ini
+.DS_Store

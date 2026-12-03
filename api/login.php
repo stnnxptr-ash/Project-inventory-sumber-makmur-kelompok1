@@ -1,6 +1,6 @@
 <?php
 // 1. Panggil koneksi MariaDB & header JSON baku
-require_once 'config.php';
+require_once __DIR__ . '/config.php';
 
 // 2. Tangkap variabel $_POST dari form login Hilmiyeh/Salwa
 $username = trim($_POST['username'] ?? '');

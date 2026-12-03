@@ -1,6 +1,6 @@
 <?php
 // 1. Panggil koneksi MariaDB & header JSON baku
-require_once 'config.php';
+require_once __DIR__ . '/config.php';
 
 // 2. Tangkap data $_POST dari form modal edit Hilmiyeh/Salwa
 $kode_barang   = trim($_POST['kode_barang'] ?? '');

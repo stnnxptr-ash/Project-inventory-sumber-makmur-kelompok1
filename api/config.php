@@ -1,20 +1,51 @@
 <?php
-// ini tuh untuk menandakan bahwa ini bukan file php biasa tapi ada json nya juga gaar javascript dapat mengelola datanya dan ga ngenngep ini hanya halamn html biasa aja
 header('Content-Type: application/json; charset=utf-8');
 
-// Nonaktifkan lemparan exception mysqli default di PHP 8.1+ agar error query tetap mengembalikan JSON
+if (!function_exists('mysqli_connect')) {
+    echo json_encode([
+        "status"  => "error",
+        "message" => "Ekstensi PHP mysqli belum aktif. Aktifkan mysqli lalu restart Apache.",
+        "data"    => null
+    ]);
+    exit();
+}
+
+// Matikan exception mysqli agar semua kegagalan koneksi tetap dikirim sebagai JSON.
 mysqli_report(MYSQLI_REPORT_OFF);
 
-// konfigurasi ke server laragon
-$host = "localhost";
-$user = "root";
-$pass = "";
-$db   = "db_inventori";
+// Nilai bawaan cocok untuk instalasi Laragon/XAMPP yang umum. Sesuaikan secara lokal
+// melalui api/config.local.php tanpa mengubah file yang dibagikan lewat Git.
+$dbConfig = [
+    'host'     => '127.0.0.1',
+    'port'     => 3306,
+    'user'     => 'root',
+    'password' => '',
+    'database' => 'db_inventori'
+];
 
-// Membuat koneksi ke database
-$conn = mysqli_connect($host, $user, $pass, $db);
+$localConfigPath = __DIR__ . '/config.local.php';
+if (is_file($localConfigPath)) {
+    $localConfig = require $localConfigPath;
+    if (!is_array($localConfig)) {
+        echo json_encode([
+            "status"  => "error",
+            "message" => "Isi api/config.local.php harus berupa array konfigurasi.",
+            "data"    => null
+        ]);
+        exit();
+    }
 
-// mengecek kondisi jika gagal dan menampilkan pesan dalam bentuk json
+    $dbConfig = array_replace($dbConfig, $localConfig);
+}
+
+$conn = @mysqli_connect(
+    (string)$dbConfig['host'],
+    (string)$dbConfig['user'],
+    (string)$dbConfig['password'],
+    (string)$dbConfig['database'],
+    (int)$dbConfig['port']
+);
+
 if (!$conn) {
     echo json_encode([
         "status"  => "error",

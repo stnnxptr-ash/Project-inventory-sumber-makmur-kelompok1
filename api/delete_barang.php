@@ -1,6 +1,6 @@
 <?php
 // 1. Panggil koneksi MariaDB & header JSON baku
-require_once 'config.php';
+require_once __DIR__ . '/config.php';
 
 // 2. Tangkap kode_barang dari $_POST
 $kode_barang = trim($_POST['kode_barang'] ?? '');
