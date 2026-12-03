@@ -20,7 +20,7 @@ Pada audit lokal, halaman dan API diuji dengan PHP 8.3.37 dan MySQL 8.4.3. Pengu
 3. Buka `api/config.local.php` dan sesuaikan `host`, `port`, `user`, `password`, dan `database` dengan MySQL/MariaDB di komputer sendiri. Contoh XAMPP/Laragon umum memakai host `127.0.0.1`, port `3306`, user `root`, password kosong, dan database `db_inventori`.
 4. Jangan mengubah `api/config.example.php` untuk menyimpan kredensial pribadi. `api/config.local.php` sudah diabaikan Git dan tidak boleh dikirim ke repository.
 
-> File dump SQL membuat database jika belum ada. Untuk impor pertama, buat atau pilih database `db_inventori`, lalu impor file tersebut. Impor ulang ke database yang sudah berisi data dapat menambah baris akun demo lagi; backup dahulu dan jangan impor ulang tanpa alasan.
+> File dump SQL membuat database jika belum ada. Untuk impor pertama, buat atau pilih database `db_inventori`, lalu impor file tersebut. Impor ulang tidak menghapus data yang ada; backup dahulu sebelum mengubah atau membangun ulang database.
 
 Akun demo yang tercantum dalam dump adalah `admin` / `admin123`. Gunakan hanya untuk pengembangan lokal.
 
