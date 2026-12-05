@@ -32,11 +32,10 @@ CREATE TABLE IF NOT EXISTS `users` (
   `username` varchar(50) NOT NULL,
   `PASSWORD` varchar(255) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 INSERT IGNORE INTO `users` (`id`, `username`, `PASSWORD`) VALUES
-  (1, 'admin', 'admin123'),
-  (2, 'admin', 'admin123');
+  (1, 'admin', 'admin123');
 
 CREATE TABLE IF NOT EXISTS `barang` (
   `id` int NOT NULL AUTO_INCREMENT,

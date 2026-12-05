@@ -1,5 +1,6 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
+require_once __DIR__ . '/session_config.php';
 
 if (!function_exists('mysqli_connect')) {
     echo json_encode([
@@ -56,4 +57,5 @@ if (!$conn) {
 }
 
 mysqli_set_charset($conn, 'utf8mb4');
+mysqli_query($conn, "SET time_zone = '+07:00'");
 ?>

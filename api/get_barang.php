@@ -1,6 +1,12 @@
 <?php
 // 1. Panggil koneksi MariaDB & header JSON baku
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/auth.php';
+
+stockwiseRequireAdmin();
+if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+    stockwiseJsonResponse('error', 'Metode request tidak didukung.', [], 405);
+}
 
 // 2. Tangkap parameter opsional untuk filter & pencarian
 $kategori = trim($_GET['kategori'] ?? '');

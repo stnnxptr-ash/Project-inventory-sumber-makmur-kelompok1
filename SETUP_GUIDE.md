@@ -13,6 +13,10 @@ Versi PHP/MySQL/MariaDB yang dipakai tim belum ditentukan dalam repository. Past
 
 Pada audit lokal, halaman dan API diuji dengan PHP 8.3.37 dan MySQL 8.4.3. Pengujian pada XAMPP/MariaDB belum dilakukan.
 
+## Fitur aplikasi sesuai roadmap SOP
+
+Role aplikasi yang ditetapkan SOP adalah Admin. Aplikasi mencakup login/logout Admin, daftar barang dengan pencarian dan kategori, tambah/edit/hapus barang, transaksi masuk dan keluar dengan validasi stok, dashboard dan notifikasi stok kritis, serta laporan periode/kategori yang dapat dicetak. Data halaman dibaca dari API; transaksi stok, stok awal, dan penyesuaian stok dicatat ke riwayat untuk menjaga perhitungan laporan.
+
 ## Konfigurasi database lokal
 
 1. Pastikan database `db_inventori` sudah dibuat dan file `database/db_inventori.sql` sudah diimpor.
@@ -22,7 +26,7 @@ Pada audit lokal, halaman dan API diuji dengan PHP 8.3.37 dan MySQL 8.4.3. Pengu
 
 > File dump SQL membuat database jika belum ada. Untuk impor pertama, buat atau pilih database `db_inventori`, lalu impor file tersebut. Impor ulang tidak menghapus data yang ada; backup dahulu sebelum mengubah atau membangun ulang database.
 
-Akun demo yang tercantum dalam dump adalah `admin` / `admin123`. Gunakan hanya untuk pengembangan lokal.
+Akun demo yang tercantum dalam dump adalah `admin` / `admin123`. Gunakan hanya untuk pengembangan lokal. Login membuat sesi PHP di server; password akun demo versi lama otomatis diubah menjadi hash saat login berhasil pertama kali.
 
 ## A. Menjalankan dengan XAMPP
 
@@ -91,7 +95,7 @@ Saat konflik, baca perubahan kedua pihak dan gabungkan bagian yang diperlukan. J
 - File kode, halaman, CSS/JS, `database/db_inventori.sql`, `api/config.example.php`, `.gitignore`, dan panduan adalah bagian repository. Ubah dan commit bila memang perubahan untuk semua anggota.
 - `api/config.local.php` berisi konfigurasi komputer masing-masing dan diabaikan Git. File ini tidak ikut clone/pull; setiap anggota membuatnya sendiri dari contoh.
 - Database yang sedang berjalan tersimpan di MySQL/MariaDB lokal, di luar Git. `git pull` tidak mengganti isi database. Dump SQL adalah berkas untuk impor awal/backup terencana; buat backup sebelum impor ulang.
-- Jangan tambahkan kata sandi pribadi, hasil ekspor database lokal, atau folder server ke commit. Jangan menghapus file kosong seperti `api/barang_masuk.php` tanpa koordinasi; file tersebut ada di repository dan mungkin sedang disiapkan untuk fitur.
+- Jangan tambahkan kata sandi pribadi, hasil ekspor database lokal, atau folder server ke commit.
 
 ## Pemecahan masalah
 
@@ -106,4 +110,4 @@ Saat konflik, baca perubahan kedua pihak dan gabungkan bagian yang diperlukan. J
 
 ## Catatan struktur saat ini
 
-Halaman HTML berada di root proyek dan memanggil API serta aset dengan path relatif. Karena itu, folder proyek boleh memiliki nama atau lokasi instalasi yang berbeda selama seluruh folder tetap di bawah document root Apache. `.htaccess` dan `BASE_URL` tidak diperlukan untuk struktur saat ini. File `api/barang_masuk.php`, `api/barang_keluar.php`, `api/get_laporan.php`, `database/koneksi.php`, dan beberapa JavaScript transaksi/notifikasi saat ini kosong di repository; panduan ini tidak menganggap endpoint tersebut sudah tersedia.
+Halaman HTML berada di root proyek dan memanggil API serta aset dengan path relatif. Karena itu, folder proyek boleh memiliki nama atau lokasi instalasi yang berbeda selama seluruh folder tetap di bawah document root Apache. `.htaccess` dan `BASE_URL` tidak diperlukan untuk struktur saat ini. Role aplikasi yang ditentukan SOP adalah Admin. Semua API memerlukan sesi login Admin. Transaksi barang masuk/keluar memperbarui stok dan laporan membaca riwayat transaksi; stok awal dan penyesuaian saat edit barang juga dicatat agar saldo periode dapat dihitung.

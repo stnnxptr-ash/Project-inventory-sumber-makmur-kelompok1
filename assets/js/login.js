@@ -8,6 +8,15 @@ document.addEventListener("DOMContentLoaded", function () {
     const alertText = document.getElementById("login_alert_text");
     const togglePassword = document.getElementById("toggle_password");
 
+    fetch("api/session.php", { credentials: "same-origin", cache: "no-store" })
+        .then(response => response.json())
+        .then(result => {
+            if (result.status === "success" && result.data) {
+                window.location.replace("index.html");
+            }
+        })
+        .catch(function () {});
+
     // Menampilkan atau menyembunyikan password
     togglePassword.addEventListener("click", function () {
         if (password.type === "password") {
@@ -22,6 +31,8 @@ document.addEventListener("DOMContentLoaded", function () {
     // Proses login menggunakan AJAX
     form.addEventListener("submit", async function (event) {
         event.preventDefault();
+
+        if (!form.reportValidity()) return;
 
         alertBox.classList.add("d-none");
         alertBox.classList.remove("d-flex");
@@ -40,11 +51,6 @@ document.addEventListener("DOMContentLoaded", function () {
             const hasil = await response.json();
 
             if (hasil.status === "success" && hasil.data) {
-                localStorage.setItem("user_id", String(hasil.data.id));
-                localStorage.setItem("username_admin", hasil.data.username);
-                localStorage.removeItem("nama_admin");
-                localStorage.removeItem("role_admin");
-
                 window.location.href = "index.html";
                 return;
             } else {

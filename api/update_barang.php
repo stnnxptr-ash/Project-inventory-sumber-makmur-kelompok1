@@ -1,6 +1,12 @@
 <?php
 // 1. Panggil koneksi MariaDB & header JSON baku
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/auth.php';
+
+$authenticatedUser = stockwiseRequireAdmin();
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    stockwiseJsonResponse('error', 'Metode request tidak didukung.', null, 405);
+}
 
 // 2. Tangkap data $_POST dari form modal edit Hilmiyeh/Salwa
 $kode_barang   = trim($_POST['kode_barang'] ?? '');
@@ -52,9 +58,14 @@ if (!$kat_found) {
     exit();
 }
 
-// 6. Pastikan barang yang akan diupdate ada di database
-$check_stmt = mysqli_prepare($conn, "SELECT id FROM barang WHERE kode_barang = ? LIMIT 1");
+// Perbarui barang dan catat perubahan stok dalam satu transaksi database.
+if (!mysqli_begin_transaction($conn)) {
+    echo json_encode(["status" => "error", "message" => "Tidak dapat memulai perubahan barang."]);
+    exit();
+}
+$check_stmt = mysqli_prepare($conn, "SELECT id, stok FROM barang WHERE kode_barang = ? LIMIT 1 FOR UPDATE");
 if (!$check_stmt) {
+    mysqli_rollback($conn);
     echo json_encode([
         "status"  => "error",
         "message" => "Gagal memeriksa data barang: " . mysqli_error($conn)
@@ -63,11 +74,12 @@ if (!$check_stmt) {
 }
 mysqli_stmt_bind_param($check_stmt, "s", $kode_barang);
 mysqli_stmt_execute($check_stmt);
-mysqli_stmt_store_result($check_stmt);
-$barang_exists = mysqli_stmt_num_rows($check_stmt) > 0;
+mysqli_stmt_bind_result($check_stmt, $barang_id, $stok_lama);
+$barang_exists = mysqli_stmt_fetch($check_stmt);
 mysqli_stmt_close($check_stmt);
 
 if (!$barang_exists) {
+    mysqli_rollback($conn);
     echo json_encode([
         "status"  => "error",
         "message" => "Data barang tidak ditemukan!"
@@ -75,12 +87,12 @@ if (!$barang_exists) {
     exit();
 }
 
-// 7. Update data barang di MariaDB berdasarkan kode_barang
 $stmt = mysqli_prepare(
     $conn,
     "UPDATE barang SET nama_barang = ?, kategori_id = ?, stok = ?, stok_minimum = ? WHERE kode_barang = ?"
 );
 if (!$stmt) {
+    mysqli_rollback($conn);
     echo json_encode([
         "status"  => "error",
         "message" => "Gagal menyiapkan update barang: " . mysqli_error($conn)
@@ -90,15 +102,56 @@ if (!$stmt) {
 mysqli_stmt_bind_param($stmt, "siiis", $nama_barang, $kategori_id, $stok_valid, $stok_min_valid, $kode_barang);
 
 if (mysqli_stmt_execute($stmt)) {
+    mysqli_stmt_close($stmt);
+    $perubahan_stok = $stok_valid - (int)$stok_lama;
+
+    if ($perubahan_stok !== 0) {
+        $table_transaksi = $perubahan_stok > 0 ? "barang_masuk" : "barang_keluar";
+        $jumlah_perubahan = abs($perubahan_stok);
+        $catatan_penyesuaian = "Penyesuaian stok melalui edit barang";
+        $log_stmt = mysqli_prepare(
+            $conn,
+            "INSERT INTO {$table_transaksi} (barang_id, user_id, jumlah, tanggal, note) VALUES (?, ?, ?, CURRENT_TIMESTAMP, ?)"
+        );
+        if (!$log_stmt) {
+            mysqli_rollback($conn);
+            echo json_encode([
+                "status"  => "error",
+                "message" => "Gagal menyiapkan pencatatan penyesuaian stok: " . mysqli_error($conn)
+            ]);
+            exit();
+        }
+        $user_id = (int)$authenticatedUser['id'];
+        mysqli_stmt_bind_param($log_stmt, "iiis", $barang_id, $user_id, $jumlah_perubahan, $catatan_penyesuaian);
+        if (!mysqli_stmt_execute($log_stmt)) {
+            $error = mysqli_stmt_error($log_stmt);
+            mysqli_stmt_close($log_stmt);
+            mysqli_rollback($conn);
+            echo json_encode([
+                "status"  => "error",
+                "message" => "Gagal mencatat penyesuaian stok: " . $error
+            ]);
+            exit();
+        }
+        mysqli_stmt_close($log_stmt);
+    }
+
+    if (!mysqli_commit($conn)) {
+        mysqli_rollback($conn);
+        echo json_encode(["status" => "error", "message" => "Perubahan barang tidak dapat diselesaikan."]);
+        exit();
+    }
     echo json_encode([
         "status"  => "success",
         "message" => "Data barang berhasil diperbarui"
     ]);
 } else {
+    $error = mysqli_stmt_error($stmt);
+    mysqli_stmt_close($stmt);
+    mysqli_rollback($conn);
     echo json_encode([
         "status"  => "error",
-        "message" => "Gagal mengupdate barang: " . mysqli_stmt_error($stmt)
+        "message" => "Gagal mengupdate barang: " . $error
     ]);
 }
-mysqli_stmt_close($stmt);
 ?>

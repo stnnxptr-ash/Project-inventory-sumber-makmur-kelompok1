@@ -1,23 +1,6 @@
 
-document.addEventListener("DOMContentLoaded", function () {
-
-    const topbarUser = document.getElementById("topbar_user_name");
-    const savedUsername = localStorage.getItem("username_admin");
-    if (topbarUser && savedUsername) {
-        topbarUser.textContent = savedUsername;
-    }
-
-    const btnLogout = document.getElementById("btn_logout");
-    if (btnLogout) {
-        btnLogout.addEventListener("click", function (event) {
-            event.preventDefault();
-            localStorage.removeItem("user_id");
-            localStorage.removeItem("username_admin");
-            localStorage.removeItem("nama_admin");
-            localStorage.removeItem("role_admin");
-            window.location.href = "login.html";
-        });
-    }
+document.addEventListener("DOMContentLoaded", async function () {
+    if (window.stockwiseAuthReady && !(await window.stockwiseAuthReady)) return;
 
     const tbody = document.getElementById("tbody_barang");
     const cari = document.getElementById("cari_barang");
@@ -109,6 +92,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (hasil.status === "success") {
                 daftarBarang = Array.isArray(hasil.data) ? hasil.data : [];
                 setKodeBarangOtomatis();
+                document.getElementById("btn_tambah_barang").disabled = false;
 
                 if (cari.value.trim() !== "" || filter.value !== "") {
                     await cariBarang();

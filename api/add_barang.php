@@ -1,6 +1,12 @@
 <?php
 // 1. Panggil koneksi MariaDB & header JSON baku
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/auth.php';
+
+$authenticatedUser = stockwiseRequireAdmin();
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    stockwiseJsonResponse('error', 'Metode request tidak didukung.', null, 405);
+}
 
 // 2. Tangkap data $_POST dari form modal Hilmiyeh/Salwa
 $kode_barang   = trim($_POST['kode_barang'] ?? '');
@@ -75,12 +81,17 @@ if ($kode_exists) {
     exit();
 }
 
-// 7. Simpan data baru ke tabel barang
+// 7. Simpan barang dan catat stok awal agar laporan punya riwayat yang lengkap.
+if (!mysqli_begin_transaction($conn)) {
+    echo json_encode(["status" => "error", "message" => "Tidak dapat memulai penyimpanan barang."]);
+    exit();
+}
 $stmt = mysqli_prepare(
     $conn,
     "INSERT INTO barang (kode_barang, nama_barang, kategori_id, stok, stok_minimum) VALUES (?, ?, ?, ?, ?)"
 );
 if (!$stmt) {
+    mysqli_rollback($conn);
     echo json_encode([
         "status"  => "error",
         "message" => "Gagal menyiapkan penyimpanan barang: " . mysqli_error($conn)
@@ -90,15 +101,54 @@ if (!$stmt) {
 mysqli_stmt_bind_param($stmt, "ssiii", $kode_barang, $nama_barang, $kategori_id, $stok_valid, $stok_min_valid);
 
 if (mysqli_stmt_execute($stmt)) {
+    $barang_id = mysqli_insert_id($conn);
+    mysqli_stmt_close($stmt);
+
+    if ($stok_valid > 0) {
+        $stok_awal_stmt = mysqli_prepare(
+            $conn,
+            "INSERT INTO barang_masuk (barang_id, user_id, jumlah, tanggal, note) VALUES (?, ?, ?, CURRENT_TIMESTAMP, ?)"
+        );
+        if (!$stok_awal_stmt) {
+            mysqli_rollback($conn);
+            echo json_encode([
+                "status"  => "error",
+                "message" => "Gagal menyiapkan pencatatan stok awal: " . mysqli_error($conn)
+            ]);
+            exit();
+        }
+        $catatan_stok_awal = "Stok awal barang";
+        $user_id = (int)$authenticatedUser['id'];
+        mysqli_stmt_bind_param($stok_awal_stmt, "iiis", $barang_id, $user_id, $stok_valid, $catatan_stok_awal);
+        if (!mysqli_stmt_execute($stok_awal_stmt)) {
+            $error = mysqli_stmt_error($stok_awal_stmt);
+            mysqli_stmt_close($stok_awal_stmt);
+            mysqli_rollback($conn);
+            echo json_encode([
+                "status"  => "error",
+                "message" => "Gagal mencatat stok awal: " . $error
+            ]);
+            exit();
+        }
+        mysqli_stmt_close($stok_awal_stmt);
+    }
+
+    if (!mysqli_commit($conn)) {
+        mysqli_rollback($conn);
+        echo json_encode(["status" => "error", "message" => "Penyimpanan barang tidak dapat diselesaikan."]);
+        exit();
+    }
     echo json_encode([
         "status"  => "success",
         "message" => "Barang berhasil ditambahkan"
     ]);
 } else {
+    $error = mysqli_stmt_error($stmt);
+    mysqli_stmt_close($stmt);
+    mysqli_rollback($conn);
     echo json_encode([
         "status"  => "error",
-        "message" => "Gagal menyimpan barang: " . mysqli_stmt_error($stmt)
+        "message" => "Gagal menyimpan barang: " . $error
     ]);
 }
-mysqli_stmt_close($stmt);
 ?>

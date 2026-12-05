@@ -1,205 +1,189 @@
+document.addEventListener('DOMContentLoaded', async function () {
+    if (window.stockwiseAuthReady && !(await window.stockwiseAuthReady)) return;
 
-document.addEventListener("DOMContentLoaded", function () {
-    const welcomeUser = document.getElementById("welcome_user_name");
-    const savedUsername = localStorage.getItem("username_admin");
-    if (welcomeUser && savedUsername) {
-        welcomeUser.textContent = savedUsername;
+    const today = new Date();
+    const dateLabel = document.getElementById('dashboard_date');
+    if (dateLabel) {
+        dateLabel.textContent = new Intl.DateTimeFormat('id-ID', {
+            weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        }).format(today);
     }
 
-    const btnLogout = document.getElementById("btn_logout");
-    if (btnLogout) {
-        btnLogout.addEventListener("click", function (event) {
-            event.preventDefault();
-            localStorage.removeItem("user_id");
-            localStorage.removeItem("username_admin");
-            localStorage.removeItem("nama_admin");
-            localStorage.removeItem("role_admin");
-            window.location.href = "login.html";
-        });
-    }
-
-    ambilDataDashboard();
+    await ambilDataDashboard();
 });
 
 function escapeHtml(value) {
-    return String(value ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
 
 function getStatusBarang(stok, stokMinimum) {
     const jumlahStok = Number(stok);
     const minimum = Number(stokMinimum);
-
-    if (jumlahStok <= 0) {
-        return { label: "Habis", kelas: "status-habis" };
-    }
-    if (jumlahStok <= minimum) {
-        return { label: "Menipis", kelas: "status-menipis" };
-    }
-    return { label: "Tersedia", kelas: "status-tersedia" };
+    if (jumlahStok <= 0) return { label: 'Habis', kelas: 'status-habis' };
+    if (jumlahStok <= minimum) return { label: 'Menipis', kelas: 'status-menipis' };
+    return { label: 'Tersedia', kelas: 'status-tersedia' };
 }
 
 async function ambilDataDashboard() {
     try {
-        const response = await fetch("api/get_barang.php");
-        const hasil = await response.json();
-
-        if (hasil.status !== "success") {
-            console.error("Gagal mengambil data barang:", hasil.message);
-            return;
+        const [barangResponse, dashboardResponse] = await Promise.all([
+            fetch('api/get_barang.php', { cache: 'no-store' }),
+            fetch('api/get_dashboard.php', { cache: 'no-store' })
+        ]);
+        const [barangResult, dashboardResult] = await Promise.all([
+            barangResponse.json(), dashboardResponse.json()
+        ]);
+        if (!barangResponse.ok || barangResult.status !== 'success') {
+            throw new Error(barangResult.message || 'Gagal mengambil data barang.');
+        }
+        if (!dashboardResponse.ok || dashboardResult.status !== 'success') {
+            throw new Error(dashboardResult.message || 'Gagal mengambil data dashboard.');
         }
 
-        const barang = Array.isArray(hasil.data) ? hasil.data : [];
-
-        let totalBarang = barang.length;
-        let stokTersedia = 0;
-        let stokMenipis = 0;
-        let stokHabis = 0;
-
+        const barang = Array.isArray(barangResult.data) ? barangResult.data : [];
+        const counts = { tersedia: 0, menipis: 0, habis: 0 };
         barang.forEach(function (item) {
-            const stok = Number(item.stok);
-            const minimum = Number(item.stok_minimum);
-
-            if (stok <= 0) {
-                stokHabis++;
-            } else if (stok <= minimum) {
-                stokMenipis++;
-            } else {
-                stokTersedia++;
-            }
+            const status = getStatusBarang(item.stok, item.stok_minimum).label;
+            if (status === 'Habis') counts.habis++;
+            else if (status === 'Menipis') counts.menipis++;
+            else counts.tersedia++;
         });
 
-        document.getElementById("stat_total_barang").textContent = totalBarang;
-        document.getElementById("stat_stok_tersedia").textContent = stokTersedia;
-        document.getElementById("stat_stok_menipis").textContent = stokMenipis;
-        document.getElementById("stat_stok_habis").textContent = stokHabis;
-
-        const legendTersedia = document.getElementById("legend_tersedia");
-        const legendMenipis = document.getElementById("legend_menipis");
-        const legendHabis = document.getElementById("legend_habis");
-        if (legendTersedia) legendTersedia.textContent = stokTersedia;
-        if (legendMenipis) legendMenipis.textContent = stokMenipis;
-        if (legendHabis) legendHabis.textContent = stokHabis;
+        setText('stat_total_barang', barang.length);
+        setText('stat_stok_tersedia', counts.tersedia);
+        setText('stat_stok_menipis', counts.menipis);
+        setText('stat_stok_habis', counts.habis);
+        setText('legend_tersedia', counts.tersedia);
+        setText('legend_menipis', counts.menipis);
+        setText('legend_habis', counts.habis);
 
         tampilkanBarangTerbaru(barang);
-        tampilkanNotifikasiDashboard(barang);
-
+        if (window.StockwiseNotifications) {
+            window.StockwiseNotifications.renderDashboard(barang);
+        }
+        renderGrafikStatus(counts);
+        renderGrafikMutasi(dashboardResult.data.mutasi || []);
     } catch (error) {
-        console.error("Error dashboard:", error);
+        console.error('Error dashboard:', error);
+        [
+            'stat_total_barang', 'stat_stok_tersedia', 'stat_stok_menipis', 'stat_stok_habis',
+            'legend_tersedia', 'legend_menipis', 'legend_habis', 'notif_ringkas_habis',
+            'notif_ringkas_menipis', 'notif_total_habis', 'notif_total_menipis',
+            'notif_sub_habis', 'notif_sub_menipis'
+        ].forEach(id => setText(id, '—'));
+        const latestTable = document.getElementById('tabel_latest_barang');
+        if (latestTable) latestTable.innerHTML = '<tr><td colspan="6" class="text-center">Data barang belum dapat dimuat.</td></tr>';
+        ['chart_status', 'chart_mutasi'].forEach(function (id) {
+            const container = document.getElementById(id);
+            if (container) container.innerHTML = '<p class="sw-chart-message">Data dashboard belum dapat dimuat.</p>';
+        });
+        ['list_stok_habis', 'list_stok_menipis'].forEach(function (id) {
+            const container = document.getElementById(id);
+            if (container) container.textContent = 'Data notifikasi belum dapat dimuat.';
+        });
     }
+}
+
+function setText(id, value) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = String(value);
 }
 
 function tampilkanBarangTerbaru(barang) {
-    const tabel = document.getElementById("tabel_latest_barang");
-
+    const tabel = document.getElementById('tabel_latest_barang');
     if (!tabel) return;
 
-    tabel.innerHTML = "";
-
-    // api/get_barang.php sudah mengurutkan ORDER BY b.id DESC (terbaru di awal)
     const terbaru = barang.slice(0, 5);
-
     if (terbaru.length === 0) {
-        tabel.innerHTML = `
-            <tr>
-                <td colspan="6" class="text-center">Belum ada data barang</td>
-            </tr>
-        `;
+        tabel.innerHTML = '<tr><td colspan="6" class="text-center">Belum ada data barang.</td></tr>';
         return;
     }
 
-    terbaru.forEach(function (item) {
-        const statusInfo = getStatusBarang(item.stok, item.stok_minimum);
-        tabel.innerHTML += `
-            <tr>
-                <td>${escapeHtml(item.kode_barang)}</td>
-                <td>${escapeHtml(item.nama_barang)}</td>
-                <td>${escapeHtml(item.nama_kategori)}</td>
-                <td>${escapeHtml(item.stok)}</td>
-                <td>${escapeHtml(item.stok_minimum)}</td>
-                <td><span class="badge-status ${statusInfo.kelas}">${statusInfo.label}</span></td>
-            </tr>
-        `;
-    });
+    tabel.innerHTML = terbaru.map(function (item) {
+        const status = getStatusBarang(item.stok, item.stok_minimum);
+        return `<tr>
+            <td>${escapeHtml(item.kode_barang)}</td>
+            <td>${escapeHtml(item.nama_barang)}</td>
+            <td>${escapeHtml(item.nama_kategori)}</td>
+            <td>${escapeHtml(item.stok)}</td>
+            <td>${escapeHtml(item.stok_minimum)}</td>
+            <td><span class="badge-status ${status.kelas}">${status.label}</span></td>
+        </tr>`;
+    }).join('');
 }
 
-function tampilkanNotifikasiDashboard(barang) {
-    const habis = barang.filter(item => Number(item.stok) <= 0);
-    const menipis = barang.filter(item =>
-        Number(item.stok) > 0 &&
-        Number(item.stok) <= Number(item.stok_minimum)
-    );
+function renderGrafikStatus(counts) {
+    const container = document.getElementById('chart_status');
+    if (!container) return;
 
-    document.getElementById("notif_ringkas_habis").textContent = habis.length;
-    document.getElementById("notif_ringkas_menipis").textContent = menipis.length;
-    document.getElementById("notif_total_habis").textContent = habis.length;
-    document.getElementById("notif_total_menipis").textContent = menipis.length;
+    const segments = [
+        { key: 'tersedia', color: '#22c55e' },
+        { key: 'menipis', color: '#f59e0b' },
+        { key: 'habis', color: '#ef4444' }
+    ];
+    const total = segments.reduce((sum, segment) => sum + counts[segment.key], 0);
+    const radius = 58;
+    const circumference = 2 * Math.PI * radius;
+    let offset = 0;
+    const circles = total === 0
+        ? `<circle cx="100" cy="82" r="${radius}" fill="none" stroke="#e2e8f0" stroke-width="20"/>`
+        : segments.filter(segment => counts[segment.key] > 0).map(segment => {
+            const length = circumference * counts[segment.key] / total;
+            const circle = `<circle cx="100" cy="82" r="${radius}" fill="none" stroke="${segment.color}" stroke-width="20" stroke-dasharray="${length} ${circumference - length}" stroke-dashoffset="${-offset}"/>`;
+            offset += length;
+            return circle;
+        }).join('');
 
-    const notifSubHabis = document.getElementById("notif_sub_habis");
-    const notifSubMenipis = document.getElementById("notif_sub_menipis");
-    if (notifSubHabis) notifSubHabis.textContent = habis.length;
-    if (notifSubMenipis) notifSubMenipis.textContent = menipis.length;
+    container.innerHTML = `<svg viewBox="0 0 200 164" role="img" aria-label="${total} jenis barang: ${counts.tersedia} tersedia, ${counts.menipis} menipis, ${counts.habis} habis">
+        <g transform="rotate(-90 100 82)">${circles}</g>
+        <text x="100" y="80" text-anchor="middle" class="chart-total">${total}</text>
+        <text x="100" y="101" text-anchor="middle" class="chart-caption">jenis barang</text>
+    </svg>`;
+}
 
-    const listHabis = document.getElementById("list_stok_habis");
-    const listMenipis = document.getElementById("list_stok_menipis");
-
-    if (listHabis) {
-        if (habis.length === 0) {
-            listHabis.innerHTML = `
-                <div class="sw-notif-item">
-                    <div class="sw-modal-text mb-0">Tidak ada barang dengan stok habis.</div>
-                </div>
-            `;
-        } else {
-            listHabis.innerHTML = habis.map(item => `
-                <div class="sw-notif-item item-habis">
-                    <div class="flex-grow-1">
-                        <div class="sw-notif-name">${escapeHtml(item.nama_barang)}</div>
-                        <div class="sw-notif-code">Kode: ${escapeHtml(item.kode_barang)}</div>
-                    </div>
-                    <div class="sw-notif-col">
-                        <span class="sw-notif-label">Stok saat ini</span>
-                        <span class="sw-notif-val val-habis">${escapeHtml(item.stok)} unit</span>
-                    </div>
-                    <div class="sw-notif-col">
-                        <span class="sw-notif-label">Stok minimum</span>
-                        <span class="sw-notif-val">${escapeHtml(item.stok_minimum)} unit</span>
-                    </div>
-                    <span class="badge-status status-habis">Stok Habis</span>
-                </div>
-            `).join("");
-        }
+function renderGrafikMutasi(rows) {
+    const container = document.getElementById('chart_mutasi');
+    if (!container) return;
+    if (!Array.isArray(rows) || rows.length === 0) {
+        container.innerHTML = '<p class="sw-chart-message">Belum ada data mutasi.</p>';
+        return;
     }
 
-    if (listMenipis) {
-        if (menipis.length === 0) {
-            listMenipis.innerHTML = `
-                <div class="sw-notif-item">
-                    <div class="sw-modal-text mb-0">Tidak ada barang dengan stok menipis.</div>
-                </div>
-            `;
-        } else {
-            listMenipis.innerHTML = menipis.map(item => `
-                <div class="sw-notif-item item-menipis">
-                    <div class="flex-grow-1">
-                        <div class="sw-notif-name">${escapeHtml(item.nama_barang)}</div>
-                        <div class="sw-notif-code">Kode: ${escapeHtml(item.kode_barang)}</div>
-                    </div>
-                    <div class="sw-notif-col">
-                        <span class="sw-notif-label">Stok saat ini</span>
-                        <span class="sw-notif-val val-menipis">${escapeHtml(item.stok)} unit</span>
-                    </div>
-                    <div class="sw-notif-col">
-                        <span class="sw-notif-label">Stok minimum</span>
-                        <span class="sw-notif-val">${escapeHtml(item.stok_minimum)} unit</span>
-                    </div>
-                    <span class="badge-status status-menipis">Stok Menipis</span>
-                </div>
-            `).join("");
-        }
-    }
+    const width = 700;
+    const height = 230;
+    const top = 20;
+    const baseline = 174;
+    const chartHeight = baseline - top;
+    const maximum = Math.max(1, ...rows.flatMap(day => [Number(day.masuk), Number(day.keluar)]));
+    const scale = chartHeight / maximum;
+    const groupWidth = (width - 64) / rows.length;
+    const grid = [0, 1, 2, 3].map(step => {
+        const y = top + (chartHeight / 3) * step;
+        const value = Math.round(maximum * (3 - step) / 3);
+        return `<line x1="42" y1="${y}" x2="690" y2="${y}" class="chart-grid"/><text x="34" y="${y + 4}" text-anchor="end" class="chart-axis">${value}</text>`;
+    }).join('');
+
+    const bars = rows.map((day, index) => {
+        const x = 48 + index * groupWidth;
+        const masuk = Number(day.masuk) || 0;
+        const keluar = Number(day.keluar) || 0;
+        const masukHeight = masuk ? Math.max(2, masuk * scale) : 0;
+        const keluarHeight = keluar ? Math.max(2, keluar * scale) : 0;
+        const label = new Intl.DateTimeFormat('id-ID', { weekday: 'short' })
+            .format(new Date(day.tanggal + 'T00:00:00'));
+        return `<g>
+            <rect x="${x + 10}" y="${baseline - masukHeight}" width="22" height="${masukHeight}" rx="4" fill="#1e3a8a"><title>${label}: ${masuk} unit masuk</title></rect>
+            <rect x="${x + 38}" y="${baseline - keluarHeight}" width="22" height="${keluarHeight}" rx="4" fill="#3b82f6"><title>${label}: ${keluar} unit keluar</title></rect>
+            <text x="${x + 35}" y="202" text-anchor="middle" class="chart-axis">${escapeHtml(label)}</text>
+        </g>`;
+    }).join('');
+
+    container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Grafik barang masuk dan keluar tujuh hari terakhir">
+        ${grid}<line x1="42" y1="${baseline}" x2="690" y2="${baseline}" class="chart-baseline"/>${bars}
+    </svg>`;
 }

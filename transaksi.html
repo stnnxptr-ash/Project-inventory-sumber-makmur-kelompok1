@@ -27,7 +27,7 @@
         <a class="nav-link" href="laporan.html"><i class="bi bi-file-earmark-text"></i> Laporan Persediaan</a>
       </nav>
       <div class="sidebar-footer mt-auto">
-        <a class="nav-link" href="login.html" id="btn_logout"><i class="bi bi-box-arrow-left"></i> Logout</a>
+        <a class="nav-link" href="#" id="btn_logout"><i class="bi bi-box-arrow-left"></i> Logout</a>
       </div>
     </aside>
 
@@ -44,17 +44,17 @@
             <div class="d-flex align-items-center gap-2">
               <span class="avatar">BS</span>
               <div class="lh-sm">
-                <div class="user-name">Budi Santoso</div>
-                <div class="user-role">Admin Gudang</div>
+                <div class="user-name">admin</div>
+                <div class="user-role">Admin</div>
               </div>
             </div>
           </div>
         </header>
         <main class="page-body">
           <div class="row g-3 mb-3">
-            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Transaksi Bulan Ini</div><div class="sw-stat-value" id="masuk_transaksi_bulan">18</div><div class="sw-stat-note">November 2026</div></div></div>
-            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Total Unit Masuk</div><div class="sw-stat-value" id="masuk_total_unit">246</div><div class="sw-stat-note">November 2026</div></div></div>
-            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Transaksi Hari Ini</div><div class="sw-stat-value" id="masuk_transaksi_hari">3</div><div class="sw-stat-note">26 November 2026</div></div></div>
+            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Transaksi Bulan Ini</div><div class="sw-stat-value" id="masuk_transaksi_bulan">0</div><div class="sw-stat-note">Bulan berjalan</div></div></div>
+            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Total Unit Masuk</div><div class="sw-stat-value" id="masuk_total_unit">0</div><div class="sw-stat-note">Bulan berjalan</div></div></div>
+            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Transaksi Hari Ini</div><div class="sw-stat-value" id="masuk_transaksi_hari">0</div><div class="sw-stat-note">Hari ini</div></div></div>
           </div>
           <div class="card sw-card">
             <div class="card-header sw-card-header d-flex justify-content-between align-items-center">
@@ -67,9 +67,7 @@
                   <tr><th>No. Transaksi</th><th>Tanggal</th><th>Kode</th><th>Nama Barang</th><th>Jumlah</th><th>Catatan</th></tr>
                 </thead>
                 <tbody id="tbody_barang_masuk">
-                  <tr><td>BM-2611-018</td><td>26 Nov 2026</td><td>ELK-007</td><td>SSD Kingston NV2 500GB</td><td>40</td><td>Pengiriman distributor</td></tr>
-                  <tr><td>BM-2611-017</td><td>26 Nov 2026</td><td>ELK-003</td><td>Mouse Logitech M185</td><td>50</td><td>Restok bulanan</td></tr>
-                  <tr><td>BM-2611-016</td><td>26 Nov 2026</td><td>ELK-005</td><td>Printer Epson L3250</td><td>8</td><td>Pesanan PO-1126</td></tr>
+                  <tr><td colspan="6" class="text-center">Memuat riwayat...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -88,17 +86,17 @@
             <div class="d-flex align-items-center gap-2">
               <span class="avatar">BS</span>
               <div class="lh-sm">
-                <div class="user-name">Budi Santoso</div>
-                <div class="user-role">Admin Gudang</div>
+                <div class="user-name">admin</div>
+                <div class="user-role">Admin</div>
               </div>
             </div>
           </div>
         </header>
         <main class="page-body">
           <div class="row g-3 mb-3">
-            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Transaksi Bulan Ini</div><div class="sw-stat-value" id="keluar_transaksi_bulan">27</div><div class="sw-stat-note">November 2026</div></div></div>
-            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Total Unit Keluar</div><div class="sw-stat-value" id="keluar_total_unit">189</div><div class="sw-stat-note">November 2026</div></div></div>
-            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Transaksi Hari Ini</div><div class="sw-stat-value" id="keluar_transaksi_hari">4</div><div class="sw-stat-note">26 November 2026</div></div></div>
+            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Transaksi Bulan Ini</div><div class="sw-stat-value" id="keluar_transaksi_bulan">0</div><div class="sw-stat-note">Bulan berjalan</div></div></div>
+            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Total Unit Keluar</div><div class="sw-stat-value" id="keluar_total_unit">0</div><div class="sw-stat-note">Bulan berjalan</div></div></div>
+            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Transaksi Hari Ini</div><div class="sw-stat-value" id="keluar_transaksi_hari">0</div><div class="sw-stat-note">Hari ini</div></div></div>
           </div>
           <div class="card sw-card">
             <div class="card-header sw-card-header d-flex justify-content-between align-items-center">
@@ -111,9 +109,7 @@
                   <tr><th>No. Transaksi</th><th>Tanggal</th><th>Kode</th><th>Nama Barang</th><th>Jumlah</th><th>Catatan</th></tr>
                 </thead>
                 <tbody id="tbody_barang_keluar">
-                  <tr><td>BK-2611-027</td><td>26 Nov 2026</td><td>ELK-001</td><td>Laptop ASUS Vivobook 14</td><td>2</td><td>Divisi Keuangan</td></tr>
-                  <tr><td>BK-2611-026</td><td>26 Nov 2026</td><td>ELK-003</td><td>Mouse Logitech M185</td><td>12</td><td>Divisi Pemasaran</td></tr>
-                  <tr><td>BK-2611-025</td><td>26 Nov 2026</td><td>ELK-007</td><td>SSD Kingston NV2 500GB</td><td>5</td><td>Upgrade komputer kantor</td></tr>
+                  <tr><td colspan="6" class="text-center">Memuat riwayat...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -137,9 +133,6 @@
               <label for="masuk_pilih_barang" class="form-label">Pilih Barang</label>
               <select class="form-select" id="masuk_pilih_barang" name="kode_barang">
                 <option value="">Pilih barang</option>
-                <option value="ELK-001">ELK-001 - Laptop ASUS Vivobook 14</option>
-                <option value="ELK-002" selected>ELK-002 - Monitor LG 24" 24MR400</option>
-                <option value="ELK-003">ELK-003 - Mouse Logitech M185</option>
               </select>
             </div>
             <div class="mb-3">
@@ -148,7 +141,7 @@
             </div>
             <div class="mb-3">
               <label for="masuk_tanggal" class="form-label">Tanggal Masuk</label>
-              <input type="date" class="form-control" id="masuk_tanggal" name="tanggal" value="2026-11-26">
+              <input type="date" class="form-control" id="masuk_tanggal" name="tanggal" required>
             </div>
             <div class="mb-3">
               <label for="masuk_catatan" class="form-label">Catatan</label>
@@ -157,7 +150,7 @@
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-sw-outline" data-bs-dismiss="modal">Batal</button>
-            <button type="button" class="btn btn-sw-primary" id="btn_simpan_masuk" data-bs-toggle="modal" data-bs-target="#modal_konfirmasi_masuk">Simpan Transaksi</button>
+            <button type="button" class="btn btn-sw-primary" id="btn_simpan_masuk">Simpan Transaksi</button>
           </div>
         </form>
       </div>
@@ -176,13 +169,13 @@
           <dl class="sw-detail mb-0">
             <div class="sw-detail-row"><dt>Nama Barang</dt><dd id="konfirmasi_masuk_nama">Monitor LG 24" 24MR400</dd></div>
             <div class="sw-detail-row"><dt>Jumlah Barang Masuk</dt><dd id="konfirmasi_masuk_jumlah">10 unit</dd></div>
-            <div class="sw-detail-row"><dt>Tanggal Transaksi</dt><dd id="konfirmasi_masuk_tanggal">26 November 2026</dd></div>
+            <div class="sw-detail-row"><dt>Tanggal Transaksi</dt><dd id="konfirmasi_masuk_tanggal">Tanggal yang dipilih</dd></div>
             <div class="sw-detail-row"><dt>Keterangan</dt><dd id="konfirmasi_masuk_catatan">Pengiriman distributor</dd></div>
           </dl>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-sw-outline" data-bs-toggle="modal" data-bs-target="#modal_tambah_masuk">Kembali</button>
-          <button type="button" class="btn btn-sw-primary" id="btn_ya_simpan_masuk" data-bs-toggle="modal" data-bs-target="#modal_berhasil_masuk">Ya, Simpan</button>
+          <button type="button" class="btn btn-sw-primary" id="btn_ya_simpan_masuk">Ya, Simpan</button>
         </div>
       </div>
     </div>
@@ -214,24 +207,21 @@
               <label for="keluar_pilih_barang" class="form-label">Pilih Barang</label>
               <select class="form-select" id="keluar_pilih_barang" name="kode_barang">
                 <option value="">Pilih barang</option>
-                <option value="ELK-001">ELK-001 - Laptop ASUS Vivobook 14</option>
-                <option value="ELK-002" selected>ELK-002 - Monitor LG 24" 24MR400</option>
-                <option value="ELK-003">ELK-003 - Mouse Logitech M185</option>
               </select>
             </div>
             <div class="mb-3">
               <label for="keluar_stok_tersedia" class="form-label">Stok Tersedia</label>
-              <input type="text" class="form-control" id="keluar_stok_tersedia" name="stok_tersedia" value="4 unit" readonly>
+              <input type="text" class="form-control" id="keluar_stok_tersedia" name="stok_tersedia" value="—" readonly>
             </div>
             <div class="mb-3">
               <label for="keluar_jumlah" class="form-label">Jumlah Barang Keluar</label>
               <input type="number" class="form-control" id="keluar_jumlah" name="jumlah" min="1" placeholder="0">
-              <div class="form-text" id="keluar_jumlah_hint">Maksimal 4 unit</div>
-              <div class="sw-field-error d-none" id="keluar_jumlah_error">Jumlah keluar melebihi stok yang tersedia (4 unit).</div>
+              <div class="form-text" id="keluar_jumlah_hint">Pilih barang terlebih dahulu</div>
+              <div class="sw-field-error d-none" id="keluar_jumlah_error"></div>
             </div>
             <div class="mb-3">
               <label for="keluar_tanggal" class="form-label">Tanggal Keluar</label>
-              <input type="date" class="form-control" id="keluar_tanggal" name="tanggal" value="2026-11-26">
+              <input type="date" class="form-control" id="keluar_tanggal" name="tanggal" required>
             </div>
             <div class="mb-3">
               <label for="keluar_catatan" class="form-label">Catatan</label>
@@ -240,7 +230,7 @@
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-sw-outline" data-bs-dismiss="modal">Batal</button>
-            <button type="button" class="btn btn-sw-primary" id="btn_simpan_keluar" data-bs-toggle="modal" data-bs-target="#modal_konfirmasi_keluar">Simpan Transaksi</button>
+            <button type="button" class="btn btn-sw-primary" id="btn_simpan_keluar">Simpan Transaksi</button>
           </div>
         </form>
       </div>
@@ -265,7 +255,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-sw-outline" data-bs-toggle="modal" data-bs-target="#modal_tambah_keluar">Kembali</button>
-          <button type="button" class="btn btn-sw-primary" id="btn_ya_simpan_keluar" data-bs-toggle="modal" data-bs-target="#modal_berhasil_keluar">Ya, Simpan</button>
+          <button type="button" class="btn btn-sw-primary" id="btn_ya_simpan_keluar">Ya, Simpan</button>
         </div>
       </div>
     </div>
@@ -285,5 +275,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/transaksi.js"></script>
 </body>
 </html>

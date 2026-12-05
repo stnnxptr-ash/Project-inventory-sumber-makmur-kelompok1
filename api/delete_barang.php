@@ -1,6 +1,12 @@
 <?php
 // 1. Panggil koneksi MariaDB & header JSON baku
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/auth.php';
+
+stockwiseRequireAdmin();
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    stockwiseJsonResponse('error', 'Metode request tidak didukung.', null, 405);
+}
 
 // 2. Tangkap kode_barang dari $_POST
 $kode_barang = trim($_POST['kode_barang'] ?? '');

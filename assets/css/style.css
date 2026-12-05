@@ -179,6 +179,10 @@ body {
   min-width: 0;
 }
 
+body.app-page.auth-pending .app-layout {
+  visibility: hidden;
+}
+
 /* ===== SIDEBAR ===== */
 
 .sidebar {
@@ -684,6 +688,51 @@ body {
   min-height: 240px;
 }
 
+.sw-chart-box svg {
+  display: block;
+  width: 100%;
+  max-height: 250px;
+  overflow: visible;
+}
+
+.chart-grid {
+  stroke: #e2e8f0;
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+}
+
+.chart-baseline {
+  stroke: #94a3b8;
+  stroke-width: 1;
+}
+
+.chart-axis {
+  fill: #64748b;
+  font-family: var(--sw-font);
+  font-size: 12px;
+}
+
+.chart-total {
+  fill: #1e293b;
+  font-family: var(--sw-font);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.chart-caption,
+.sw-chart-message {
+  fill: #64748b;
+  color: #64748b;
+  font-family: var(--sw-font);
+  font-size: 12px;
+  text-align: center;
+}
+
+.sw-chart-message {
+  padding-top: 90px;
+  font-size: 0.9rem;
+}
+
 .sw-legend {
   font-size: 0.8rem;
   color: var(--sw-muted);
@@ -867,10 +916,15 @@ body {
   margin-bottom: 6px;
 }
 
+.report-print-heading {
+  display: none;
+}
+
 @media print {
   .sidebar,
   .topbar,
-  #form_filter_laporan {
+  #form_filter_laporan,
+  #modal_cetak_laporan {
     display: none;
   }
 
@@ -880,5 +934,28 @@ body {
 
   .page-body {
     padding: 0;
+  }
+
+  .sw-chart-box {
+    display: none;
+  }
+
+  .report-print-heading {
+    display: block;
+    padding: 16px 20px;
+    color: #1e293b;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .sw-card {
+    break-inside: avoid;
+    border-color: #cbd5e1;
+  }
+
+  .sw-table thead th,
+  .sw-table tbody td {
+    padding: 8px 10px;
+    color: #1e293b;
   }
 }
