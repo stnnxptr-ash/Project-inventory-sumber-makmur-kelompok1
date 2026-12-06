@@ -8,9 +8,10 @@ document.addEventListener('DOMContentLoaded', async function () {
         .replace(/'/g, '&#39;');
 
     const daftarBarang = [];
+    const barangKeluarAktif = Boolean(document.querySelector('#keluar #btn_tambah_keluar'));
     const forms = {
         masuk: document.getElementById('form_tambah_masuk'),
-        keluar: document.getElementById('form_tambah_keluar')
+        keluar: barangKeluarAktif ? document.getElementById('form_tambah_keluar') : null
     };
 
     function hariIni() {
@@ -57,7 +58,10 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
 
     function isiPilihanBarang() {
-        ['masuk_pilih_barang', 'keluar_pilih_barang'].forEach(function (id) {
+        const pilihanBarang = barangKeluarAktif
+            ? ['masuk_pilih_barang', 'keluar_pilih_barang']
+            : ['masuk_pilih_barang'];
+        pilihanBarang.forEach(function (id) {
             const select = document.getElementById(id);
             if (!select) return;
             const nilaiLama = select.value;
@@ -73,11 +77,13 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
 
     function perbaruiStokKeluar() {
+        if (!barangKeluarAktif) return;
         const select = document.getElementById('keluar_pilih_barang');
         const jumlah = document.getElementById('keluar_jumlah');
         const stokInput = document.getElementById('keluar_stok_tersedia');
         const hint = document.getElementById('keluar_jumlah_hint');
         const error = document.getElementById('keluar_jumlah_error');
+        if (!select || !jumlah || !stokInput || !hint || !error) return;
         const item = daftarBarang.find(row => row.kode_barang === select.value);
         const stok = item ? Number(item.stok) : 0;
 
@@ -214,28 +220,40 @@ document.addEventListener('DOMContentLoaded', async function () {
     document.getElementById('masuk_pilih_barang').addEventListener('change', function () {
         this.setCustomValidity('');
     });
-    document.getElementById('keluar_pilih_barang').addEventListener('change', function () {
-        this.setCustomValidity('');
-        perbaruiStokKeluar();
-    });
-    document.getElementById('keluar_jumlah').addEventListener('input', perbaruiStokKeluar);
+    const pilihBarangKeluar = document.getElementById('keluar_pilih_barang');
+    if (barangKeluarAktif && pilihBarangKeluar) {
+        pilihBarangKeluar.addEventListener('change', function () {
+            this.setCustomValidity('');
+            perbaruiStokKeluar();
+        });
+    }
+    const jumlahKeluar = document.getElementById('keluar_jumlah');
+    if (barangKeluarAktif && jumlahKeluar) jumlahKeluar.addEventListener('input', perbaruiStokKeluar);
 
     document.getElementById('btn_simpan_masuk').addEventListener('click', function (event) {
         event.preventDefault();
         siapkanKonfirmasi('masuk');
     });
-    document.getElementById('btn_simpan_keluar').addEventListener('click', function (event) {
-        event.preventDefault();
-        siapkanKonfirmasi('keluar');
-    });
+    const tombolSimpanKeluar = document.getElementById('btn_simpan_keluar');
+    if (barangKeluarAktif && tombolSimpanKeluar) {
+        tombolSimpanKeluar.addEventListener('click', function (event) {
+            event.preventDefault();
+            siapkanKonfirmasi('keluar');
+        });
+    }
     document.getElementById('btn_ya_simpan_masuk').addEventListener('click', function () {
         simpanTransaksi('masuk', this);
     });
-    document.getElementById('btn_ya_simpan_keluar').addEventListener('click', function () {
-        simpanTransaksi('keluar', this);
-    });
+    const tombolKonfirmasiKeluar = document.getElementById('btn_ya_simpan_keluar');
+    if (barangKeluarAktif && tombolKonfirmasiKeluar) {
+        tombolKonfirmasiKeluar.addEventListener('click', function () {
+            simpanTransaksi('keluar', this);
+        });
+    }
 
     setTanggalDefault();
-    Promise.all([muatBarang(), muatRiwayat('masuk'), muatRiwayat('keluar')])
+    const muatData = [muatBarang(), muatRiwayat('masuk')];
+    if (barangKeluarAktif) muatData.push(muatRiwayat('keluar'));
+    Promise.all(muatData)
         .catch(error => window.alert(error.message || 'Gagal memuat data transaksi.'));
 });
