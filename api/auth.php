@@ -12,7 +12,9 @@ function stockwiseJsonResponse($status, $message, $data = null, $httpStatus = 20
 
 function stockwiseRequireAdmin()
 {
+    // Sesi login menyimpan identitas dan role pengguna; endpoint memanggil fungsi ini sebelum mengakses data.
     $user = $_SESSION['stockwise_user'] ?? null;
+    // Tanpa ID sesi yang valid atau role Admin, request dihentikan dengan HTTP 401.
     if (!is_array($user) || empty($user['id']) || ($user['role'] ?? '') !== 'admin') {
         stockwiseJsonResponse('error', 'Sesi Admin berakhir. Silakan login kembali.', null, 401);
     }

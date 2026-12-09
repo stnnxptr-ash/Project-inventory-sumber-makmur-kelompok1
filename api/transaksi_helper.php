@@ -23,9 +23,11 @@ function transaksiHariIni()
 
 function handleTransaksiBarang($conn, $jenis)
 {
+    // Jenis transaksi menentukan tabel riwayat dan label respons; nilainya ditetapkan oleh endpoint.
     $table = $jenis === 'masuk' ? 'barang_masuk' : 'barang_keluar';
     $label = $jenis === 'masuk' ? 'Barang masuk' : 'Barang keluar';
 
+    // GET hanya membaca riwayat transaksi beserta informasi barang dan ringkasan periodenya.
     if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         $stmt = mysqli_prepare(
             $conn,
@@ -80,6 +82,7 @@ function handleTransaksiBarang($conn, $jenis)
         ]);
     }
 
+    // Selain GET, penulisan data hanya menerima POST.
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         http_response_code(405);
         transaksiJson('error', 'Metode request tidak didukung.', null);
@@ -91,9 +94,11 @@ function handleTransaksiBarang($conn, $jenis)
     $catatan = trim($_POST['catatan'] ?? '');
     $jumlah = filter_var($jumlahRaw, FILTER_VALIDATE_INT);
 
+    // Jumlah harus bilangan bulat minimal satu dan tanggal harus berformat YYYY-MM-DD yang valid.
     if ($kodeBarang === '' || $jumlah === false || $jumlah < 1 || !tanggalValid($tanggal)) {
         transaksiJson('error', 'Barang, jumlah minimal 1, dan tanggal transaksi yang valid wajib diisi.', null);
     }
+    // Tanggal transaksi di masa depan ditolak; tanggal hari ini mengikuti zona waktu Jakarta.
     if ($tanggal > transaksiHariIni()) {
         transaksiJson('error', 'Tanggal transaksi tidak boleh di masa depan.', null);
     }
@@ -120,6 +125,7 @@ function handleTransaksiBarang($conn, $jenis)
         transaksiJson('error', 'Tidak dapat memulai transaksi stok.', null);
     }
 
+    // Kunci baris barang sampai transaksi selesai supaya request bersamaan tidak memakai saldo stok lama.
     $barangStmt = mysqli_prepare($conn, 'SELECT id, stok FROM barang WHERE kode_barang = ? LIMIT 1 FOR UPDATE');
     if (!$barangStmt) {
         mysqli_rollback($conn);
@@ -140,6 +146,7 @@ function handleTransaksiBarang($conn, $jenis)
         transaksiJson('error', 'Jumlah barang keluar melebihi stok tersedia (' . (int)$stokSaatIni . ' unit).', null);
     }
 
+    // Simpan buku mutasi sebelum mengubah saldo; jika salah satu langkah gagal, keduanya di-rollback.
     $insertStmt = mysqli_prepare(
         $conn,
         "INSERT INTO {$table} (barang_id, user_id, jumlah, tanggal, note) VALUES (?, ?, ?, ?, ?)"
@@ -158,6 +165,7 @@ function handleTransaksiBarang($conn, $jenis)
     }
     mysqli_stmt_close($insertStmt);
 
+    // Barang masuk menambah saldo; jenis keluar menguranginya.
     $deltaStok = $jenis === 'masuk' ? $jumlah : -$jumlah;
     $updateStmt = mysqli_prepare($conn, 'UPDATE barang SET stok = stok + ? WHERE id = ?');
     if (!$updateStmt) {
@@ -173,6 +181,7 @@ function handleTransaksiBarang($conn, $jenis)
     }
     mysqli_stmt_close($updateStmt);
 
+    // Commit membuat catatan mutasi dan saldo baru berlaku bersama-sama.
     if (!mysqli_commit($conn)) {
         mysqli_rollback($conn);
         transaksiJson('error', 'Transaksi tidak dapat diselesaikan.', null);

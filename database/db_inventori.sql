@@ -37,12 +37,13 @@ CREATE TABLE IF NOT EXISTS `users` (
 INSERT IGNORE INTO `users` (`id`, `username`, `PASSWORD`) VALUES
   (1, 'admin', 'admin123');
 
+-- Master barang. Kolom stok menyimpan saldo terkini agar endpoint tidak perlu menghitung seluruh riwayat setiap kali membaca stok.
 CREATE TABLE IF NOT EXISTS `barang` (
   `id` int NOT NULL AUTO_INCREMENT,
   `kode_barang` varchar(20) NOT NULL,
   `nama_barang` varchar(150) NOT NULL,
   `kategori_id` int NOT NULL,
-  `stok` int DEFAULT '0',
+  `stok` int DEFAULT '0', -- Saldo unit yang tersedia saat ini.
   `stok_minimum` int DEFAULT '5',
   PRIMARY KEY (`id`),
   UNIQUE KEY `kode_barang` (`kode_barang`),
@@ -64,6 +65,8 @@ CREATE TABLE IF NOT EXISTS `barang_keluar` (
   CONSTRAINT `barang_keluar_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Buku riwayat barang masuk: siapa mencatat, barang apa, jumlah, tanggal, dan catatannya.
+-- Perubahan saldo barang dan penambahan riwayat ini dijalankan bersama dalam satu transaksi database.
 CREATE TABLE IF NOT EXISTS `barang_masuk` (
   `id` int NOT NULL AUTO_INCREMENT,
   `barang_id` int NOT NULL,
