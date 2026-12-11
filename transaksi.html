@@ -22,9 +22,9 @@
         <a class="nav-link" href="index.html#dashboard"><i class="bi bi-grid"></i> Dashboard</a>
         <a class="nav-link" href="barang.html"><i class="bi bi-box"></i> Data Barang</a>
         <a class="nav-link nav-masuk" href="transaksi.html#masuk"><i class="bi bi-box-arrow-in-down"></i> Barang Masuk</a>
-        <a class="nav-link is-disabled" aria-disabled="true" tabindex="-1"><i class="bi bi-box-arrow-up"></i> Barang Keluar <span class="feature-status-badge">Belum aktif</span></a>
-        <a class="nav-link is-disabled" aria-disabled="true" tabindex="-1"><i class="bi bi-bell"></i> Notifikasi Stok <span class="feature-status-badge">Belum aktif</span></a>
-        <a class="nav-link is-disabled" aria-disabled="true" tabindex="-1"><i class="bi bi-file-earmark-text"></i> Laporan Persediaan <span class="feature-status-badge">Belum aktif</span></a>
+        <a class="nav-link nav-keluar" href="transaksi.html#keluar"><i class="bi bi-box-arrow-up"></i> Barang Keluar</a>
+        <a class="nav-link" href="index.html#notifikasi"><i class="bi bi-bell"></i> Notifikasi Stok</a>
+        <a class="nav-link" href="laporan.html"><i class="bi bi-file-earmark-text"></i> Laporan Persediaan</a>
       </nav>
       <div class="sidebar-footer mt-auto">
         <a class="nav-link" href="#" id="btn_logout"><i class="bi bi-box-arrow-left"></i> Logout</a>
@@ -40,7 +40,7 @@
             <p class="topbar-subtitle mb-0">Catat dan pantau penerimaan barang</p>
           </div>
           <div class="d-flex align-items-center gap-3">
-            <button type="button" class="btn btn-notif" aria-label="Notifikasi belum diaktifkan" title="Notifikasi Stok belum diaktifkan" disabled><i class="bi bi-bell"></i></button>
+            <a href="index.html#notifikasi" class="btn btn-notif d-inline-flex align-items-center justify-content-center" aria-label="Notifikasi"><i class="bi bi-bell"></i></a>
             <div class="d-flex align-items-center gap-2">
               <span class="avatar">BS</span>
               <div class="lh-sm">
@@ -79,9 +79,10 @@
         <header class="topbar d-flex justify-content-between align-items-center">
           <div>
             <h1 class="topbar-title">Barang Keluar</h1>
-            <p class="topbar-subtitle mb-0">Fitur ini belum diaktifkan untuk presentasi tahap ini.</p>
+            <p class="topbar-subtitle mb-0">Catat dan pantau pengeluaran barang</p>
           </div>
           <div class="d-flex align-items-center gap-3">
+            <a href="index.html#notifikasi" class="btn btn-notif d-inline-flex align-items-center justify-content-center" aria-label="Notifikasi"><i class="bi bi-bell"></i></a>
             <div class="d-flex align-items-center gap-2">
               <span class="avatar">BS</span>
               <div class="lh-sm">
@@ -92,11 +93,25 @@
           </div>
         </header>
         <main class="page-body">
-          <div class="feature-disabled-state" role="status">
-            <span class="feature-disabled-icon"><i class="bi bi-hourglass-split"></i></span>
-            <div>
-              <h2>Belum diaktifkan</h2>
-              <p>Transaksi barang keluar akan diaktifkan pada tahap pengembangan berikutnya.</p>
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Transaksi Bulan Ini</div><div class="sw-stat-value" id="keluar_transaksi_bulan">0</div><div class="sw-stat-note">Bulan berjalan</div></div></div>
+            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Total Unit Keluar</div><div class="sw-stat-value" id="keluar_total_unit">0</div><div class="sw-stat-note">Bulan berjalan</div></div></div>
+            <div class="col-12 col-md-4"><div class="sw-stat"><div class="sw-stat-label">Transaksi Hari Ini</div><div class="sw-stat-value" id="keluar_transaksi_hari">0</div><div class="sw-stat-note">Hari ini</div></div></div>
+          </div>
+          <div class="card sw-card">
+            <div class="card-header sw-card-header d-flex justify-content-between align-items-center">
+              <span>Riwayat Barang Keluar</span>
+              <button type="button" class="btn btn-sw-primary" id="btn_tambah_keluar" data-bs-toggle="modal" data-bs-target="#modal_tambah_keluar">Tambah Barang Keluar</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table sw-table align-middle mb-0">
+                <thead>
+                  <tr><th>No. Transaksi</th><th>Tanggal</th><th>Kode</th><th>Nama Barang</th><th>Jumlah</th><th>Catatan</th></tr>
+                </thead>
+                <tbody id="tbody_barang_keluar">
+                  <tr><td colspan="6" class="text-center">Memuat riwayat...</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </main>
@@ -179,7 +194,7 @@
     </div>
   </div>
 
-  <div class="modal fade sw-modal" id="modal_tambah_keluar" tabindex="-1" aria-labelledby="judul_tambah_keluar" aria-hidden="true" hidden inert>
+  <div class="modal fade sw-modal" id="modal_tambah_keluar" tabindex="-1" aria-labelledby="judul_tambah_keluar" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <form id="form_tambah_keluar" novalidate>
@@ -222,7 +237,7 @@
     </div>
   </div>
 
-  <div class="modal fade sw-modal" id="modal_konfirmasi_keluar" tabindex="-1" aria-labelledby="judul_konfirmasi_keluar" aria-hidden="true" hidden inert>
+  <div class="modal fade sw-modal" id="modal_konfirmasi_keluar" tabindex="-1" aria-labelledby="judul_konfirmasi_keluar" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
@@ -246,7 +261,7 @@
     </div>
   </div>
 
-  <div class="modal fade sw-modal" id="modal_berhasil_keluar" tabindex="-1" aria-labelledby="judul_berhasil_keluar" aria-hidden="true" hidden inert>
+  <div class="modal fade sw-modal" id="modal_berhasil_keluar" tabindex="-1" aria-labelledby="judul_berhasil_keluar" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-sm">
       <div class="modal-content text-center">
         <div class="modal-body py-4">
