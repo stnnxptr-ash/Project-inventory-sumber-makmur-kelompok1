@@ -31,9 +31,9 @@ Proyek ini dikerjakan secara bertahap menggunakan pendekatan **Feature-by-Featur
 | 2 | **Dashboard Stok** | ✅ Aktif | Ringkasan status stok, 5 barang terbaru, dan grafik mutasi 7 hari terakhir (`api/get_barang.php`, `api/get_dashboard.php`, `assets/js/main.js`). |
 | 3 | **Data Barang (CRUD)** | ✅ Aktif | Daftar, pencarian, filter kategori, tambah, edit, dan hapus barang (`api/get_barang.php`, `api/add_barang.php`, `api/update_barang.php`, `api/delete_barang.php`). |
 | 4 | **Barang Masuk** | ✅ Aktif | Riwayat & pencatatan penerimaan barang dengan penguncian baris stok `SELECT ... FOR UPDATE` (`api/barang_masuk.php`, `api/transaksi_helper.php`). |
-| 5 | **Barang Keluar** | ⏳ Proses | Validasi pengurangan saldo agar tidak melebihi stok tersedia. |
-| 6 | **Notifikasi Stok Kritis** | ⏳ Proses | Peringatan otomatis untuk barang berstatus menipis dan habis. |
-| 7 | **Laporan Persediaan** | ⏳ Proses | Filter periode, kategori, dan cetak laporan stok. |
+| 5 | **Barang Keluar** | ✅ Aktif | Catat barang keluar, cek ketersediaan stok di server, simpan mutasi, dan perbarui saldo dalam satu transaksi (`api/barang_keluar.php`, `api/transaksi_helper.php`). |
+| 6 | **Notifikasi Stok Kritis** | ✅ Aktif | Tampilkan barang habis dan menipis berdasarkan stok database dan batas minimum (`api/get_barang.php`, `assets/js/notifikasi.js`, `index.html#notifikasi`). |
+| 7 | **Laporan Persediaan** | ✅ Aktif | Tampilkan stok awal, mutasi masuk/keluar, stok akhir, filter periode/kategori, dan cetak (`api/get_laporan.php`, `assets/js/laporan.js`, `laporan.html`). |
 
 ## 🛠️ Teknologi & Arsitektur
 
@@ -59,12 +59,17 @@ Project-inventory-sumber-makmur-kelompok1/
 │   ├── update_barang.php    # Edit barang + catat selisih mutasi
 │   ├── delete_barang.php    # Hapus data barang
 │   ├── barang_masuk.php     # Pintu masuk endpoint barang masuk
+│   ├── barang_keluar.php    # Pintu masuk endpoint barang keluar
+│   ├── get_laporan.php      # Rekap persediaan per periode/kategori
 │   └── transaksi_helper.php # Handler transaksi stok (GET/POST)
 ├── assets/
 │   ├── css/                 # Stylesheet kustom
 │   ├── img/                 # Aset gambar & ikon
 │   └── js/
-│       └── main.js          # Logika fetch AJAX, status stok, & render UI
+│       ├── main.js          # Dashboard, status stok, dan grafik
+│       ├── transaksi.js     # Alur AJAX barang masuk dan keluar
+│       ├── notifikasi.js    # Pengelompokan stok habis/menipis
+│       └── laporan.js       # Filter, render, dan cetak laporan
 ├── database/
 │   └── db_inventori.sql     # Skema dan struktur tabel MariaDB
 ├── docs/                    # Dokumentasi analisis, ERD, flowchart, & QA
@@ -83,6 +88,31 @@ Project-inventory-sumber-makmur-kelompok1/
    ```text
    http://localhost/Project-inventory-sumber-makmur-kelompok1/
    ```
+
+### Perintah terminal (alternatif)
+
+Jalankan perintah berikut dari Command Prompt atau terminal Laragon jika PHP dan MySQL sudah ada di `PATH`:
+
+```bat
+cd /d C:\laragon\www\Project-inventory-sumber-makmur-kelompok1
+mysql -u root < database\db_inventori.sql
+php -S 127.0.0.1:8000
+```
+
+Kemudian buka `http://127.0.0.1:8000/login.html`. Jika MySQL memakai kata sandi, tambahkan `-p` pada perintah `mysql`. Jika memakai server Apache Laragon, cukup impor SQL melalui HeidiSQL/phpMyAdmin dan buka URL proyek yang disebutkan di atas.
+
+### Alur dan endpoint tiap fitur
+
+| Fitur | Cara membuka | Permintaan AJAX/endpoint | Fungsi |
+| :--- | :--- | :--- | :--- |
+| Dashboard | `index.html#dashboard` | `GET api/get_barang.php`, `GET api/get_dashboard.php` | Hitung status stok, daftar terbaru, dan grafik mutasi tujuh hari. |
+| Data barang | `barang.html` | `GET api/get_barang.php`; `POST api/add_barang.php`, `api/update_barang.php`, `api/delete_barang.php` | Tampilkan, cari/filter, tambah, ubah, dan hapus barang. |
+| Barang masuk | `transaksi.html#masuk` | `GET` dan `POST api/barang_masuk.php` | Tambah stok dan catat riwayat penerimaan. |
+| Barang keluar | `transaksi.html#keluar` | `GET` dan `POST api/barang_keluar.php` | Validasi stok tersedia, kurangi stok, dan catat riwayat pengeluaran. |
+| Notifikasi stok | `index.html#notifikasi` | `GET api/get_barang.php` | Kelompokkan barang habis dan barang dengan stok pada/di bawah batas minimum. |
+| Laporan persediaan | `laporan.html` | `GET api/get_laporan.php?tanggal_mulai=YYYY-MM-DD&tanggal_akhir=YYYY-MM-DD&kategori=` | Rekap saldo awal/akhir dan mutasi untuk periode/kategori, lalu cetak dari browser. |
+
+Semua endpoint pengelolaan inventaris memerlukan sesi Admin; endpoint login, pemeriksaan sesi, dan logout dipakai sesuai alur autentikasi. Endpoint baca memakai `GET`; perubahan data memakai `POST` dan mengirimkan respons JSON. Data login demo awal: username `admin`, kata sandi `admin123`; login pertama mengubah kata sandi database dari teks lama menjadi hash.
 
 ## 📜 Aturan Kolaborasi Tim (SOP)
 
