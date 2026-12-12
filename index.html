@@ -22,7 +22,7 @@
         <a class="nav-link nav-dashboard" href="index.html#dashboard"><i class="bi bi-grid"></i> Dashboard</a>
         <a class="nav-link" href="barang.html"><i class="bi bi-box"></i> Data Barang</a>
         <a class="nav-link" href="transaksi.html#masuk"><i class="bi bi-box-arrow-in-down"></i> Barang Masuk</a>
-        <a class="nav-link nav-keluar" href="transaksi.html#keluar"><i class="bi bi-box-arrow-up"></i> Barang Keluar</a>
+        <a class="nav-link" href="transaksi.html#keluar"><i class="bi bi-box-arrow-up"></i> Barang Keluar</a>
         <a class="nav-link nav-notifikasi" href="index.html#notifikasi"><i class="bi bi-bell"></i> Notifikasi Stok</a>
         <a class="nav-link" href="laporan.html"><i class="bi bi-file-earmark-text"></i> Laporan Persediaan</a>
       </nav>
@@ -39,7 +39,7 @@
             <h1 class="topbar-title">Selamat datang, <span id="welcome_user_name">Admin</span>!</h1>
             <p class="topbar-subtitle mb-0">Ringkasan persediaan barang elektronik &bull; <span id="dashboard_date"></span></p>
           </div>
-          <a class="btn btn-notif d-inline-flex align-items-center justify-content-center" href="index.html#notifikasi" aria-label="Buka notifikasi stok" title="Notifikasi Stok"><i class="bi bi-bell"></i></a>
+          <a href="index.html#notifikasi" class="btn btn-notif d-inline-flex align-items-center justify-content-center" aria-label="Notifikasi"><i class="bi bi-bell"></i></a>
         </header>
         <main class="page-body">
           <div class="row g-3 mb-3">
@@ -122,7 +122,7 @@
         <header class="topbar d-flex justify-content-between align-items-center">
           <div>
             <h1 class="topbar-title">Notifikasi Stok</h1>
-            <p class="topbar-subtitle mb-0">Daftar barang yang habis atau mencapai batas stok minimum.</p>
+            <p class="topbar-subtitle mb-0"><span id="notif_ringkas_habis">0</span> barang stok habis dan <span id="notif_ringkas_menipis">0</span> barang stok menipis</p>
           </div>
           <div class="d-flex align-items-center gap-3">
             <div class="d-flex align-items-center gap-2">
@@ -135,32 +135,34 @@
           <div class="row g-3 mb-4">
             <div class="col-12 col-md-6">
               <div class="sw-notif-summary summary-habis">
-                <div class="sw-notif-heading"><i class="bi bi-x-circle text-danger"></i><span>Barang Habis</span></div>
-                <div class="sw-notif-number" id="notif_ringkas_habis">0</div>
-                <div class="sw-notif-sub"><span id="notif_total_habis">0</span> jenis barang perlu segera dipesan</div>
-                <span class="visually-hidden" id="notif_sub_habis">0</span>
+                <div class="sw-stat-label">Stok Habis</div>
+                <div class="sw-notif-number" id="notif_total_habis">0</div>
+                <div class="sw-stat-note">barang perlu segera dipesan</div>
               </div>
             </div>
             <div class="col-12 col-md-6">
               <div class="sw-notif-summary summary-menipis">
-                <div class="sw-notif-heading"><i class="bi bi-exclamation-triangle text-warning"></i><span>Stok Menipis</span></div>
-                <div class="sw-notif-number" id="notif_ringkas_menipis">0</div>
-                <div class="sw-notif-sub"><span id="notif_total_menipis">0</span> jenis barang sudah mencapai stok minimum</div>
-                <span class="visually-hidden" id="notif_sub_menipis">0</span>
+                <div class="sw-stat-label">Stok Menipis</div>
+                <div class="sw-notif-number" id="notif_total_menipis">0</div>
+                <div class="sw-stat-note">barang di bawah stok minimum</div>
               </div>
             </div>
           </div>
-          <div class="card sw-card mb-3">
-            <div class="card-header sw-card-header"><span><i class="bi bi-x-circle text-danger me-2"></i>Barang Habis</span></div>
-            <div class="card-body p-0" id="list_stok_habis" aria-live="polite">
-              <div class="sw-notif-item"><div class="sw-modal-text mb-0">Memuat notifikasi...</div></div>
-            </div>
+
+          <div class="sw-notif-heading">
+            <i class="sw-dot dot-merah"></i> <strong class="text-habis">Stok Habis</strong>
+            <span class="sw-notif-sub"><span id="notif_sub_habis">0</span> barang &bull; stok 0, perlu segera dipesan</span>
           </div>
-          <div class="card sw-card">
-            <div class="card-header sw-card-header"><span><i class="bi bi-exclamation-triangle text-warning me-2"></i>Stok Menipis</span></div>
-            <div class="card-body p-0" id="list_stok_menipis" aria-live="polite">
-              <div class="sw-notif-item"><div class="sw-modal-text mb-0">Memuat notifikasi...</div></div>
-            </div>
+          <div id="list_stok_habis" class="mb-4">
+            <div class="sw-notif-item"><div class="sw-modal-text mb-0">Memuat notifikasi stok...</div></div>
+          </div>
+
+          <div class="sw-notif-heading">
+            <i class="sw-dot dot-kuning"></i> <strong class="text-menipis">Stok Menipis</strong>
+            <span class="sw-notif-sub"><span id="notif_sub_menipis">0</span> barang &bull; stok di bawah batas minimum</span>
+          </div>
+          <div id="list_stok_menipis">
+            <div class="sw-notif-item"><div class="sw-modal-text mb-0">Memuat notifikasi stok...</div></div>
           </div>
         </main>
       </section>

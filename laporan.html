@@ -10,7 +10,9 @@
   <link href="assets/css/style.css" rel="stylesheet">
 </head>
 <body class="app-page">
+
   <div class="app-layout">
+
     <aside class="sidebar d-flex flex-column">
       <div class="sidebar-brand d-flex align-items-center gap-2">
         <span class="sidebar-logo"><i class="bi bi-box"></i></span>
@@ -22,7 +24,7 @@
         <a class="nav-link" href="transaksi.html#masuk"><i class="bi bi-box-arrow-in-down"></i> Barang Masuk</a>
         <a class="nav-link" href="transaksi.html#keluar"><i class="bi bi-box-arrow-up"></i> Barang Keluar</a>
         <a class="nav-link" href="index.html#notifikasi"><i class="bi bi-bell"></i> Notifikasi Stok</a>
-        <a class="nav-link active" href="laporan.html" aria-current="page"><i class="bi bi-file-earmark-text"></i> Laporan Persediaan</a>
+        <a class="nav-link active" href="laporan.html"><i class="bi bi-file-earmark-text"></i> Laporan Persediaan</a>
       </nav>
       <div class="sidebar-footer mt-auto">
         <a class="nav-link" href="#" id="btn_logout"><i class="bi bi-box-arrow-left"></i> Logout</a>
@@ -30,13 +32,14 @@
     </aside>
 
     <div class="app-content">
+
       <header class="topbar d-flex justify-content-between align-items-center">
         <div>
           <h1 class="topbar-title">Laporan Persediaan</h1>
-          <p class="topbar-subtitle mb-0">Ringkasan perubahan stok menurut periode dan kategori.</p>
+          <p class="topbar-subtitle mb-0">Rekap persediaan berdasarkan periode dan kategori</p>
         </div>
-        <div class="d-flex align-items-center gap-2">
-          <a class="btn btn-notif" href="index.html#notifikasi" aria-label="Buka notifikasi stok" title="Notifikasi Stok"><i class="bi bi-bell"></i></a>
+        <div class="d-flex align-items-center gap-3">
+          <a href="index.html#notifikasi" class="btn btn-notif d-inline-flex align-items-center justify-content-center" aria-label="Notifikasi"><i class="bi bi-bell"></i></a>
           <div class="d-flex align-items-center gap-2">
             <span class="avatar">BS</span>
             <div class="lh-sm"><div class="user-name">admin</div><div class="user-role">Admin</div></div>
@@ -45,62 +48,73 @@
       </header>
 
       <main class="page-body">
-        <form id="form_filter_laporan" class="card sw-card p-3 mb-3" novalidate>
-          <div class="row g-3 align-items-end">
-            <div class="col-12 col-md-3">
-              <label class="form-label sw-filter-label" for="tanggal_mulai">Tanggal Mulai</label>
-              <input class="form-control" type="date" id="tanggal_mulai" name="tanggal_mulai" required>
-            </div>
-            <div class="col-12 col-md-3">
-              <label class="form-label sw-filter-label" for="tanggal_akhir">Tanggal Akhir</label>
-              <input class="form-control" type="date" id="tanggal_akhir" name="tanggal_akhir" required>
-            </div>
-            <div class="col-12 col-md-3">
-              <label class="form-label sw-filter-label" for="kategori_laporan">Kategori</label>
-              <select class="form-select" id="kategori_laporan" name="kategori">
-                <option value="">Semua Kategori</option>
-                <option value="Laptop">Laptop</option>
-                <option value="Monitor">Monitor</option>
-                <option value="Aksesori">Aksesori</option>
-                <option value="Printer">Printer</option>
-                <option value="Jaringan">Jaringan</option>
-                <option value="Penyimpanan">Penyimpanan</option>
-                <option value="Proyektor">Proyektor</option>
-                <option value="Audio">Audio</option>
-                <option value="Perangkat Daya">Perangkat Daya</option>
-                <option value="CCTV">CCTV</option>
-                <option value="Perangkat Mobile">Perangkat Mobile</option>
-              </select>
-            </div>
-            <div class="col-6 col-md-1 d-grid">
-              <button class="btn btn-sw-primary" type="submit" id="btn_terapkan_filter" aria-label="Terapkan filter"><i class="bi bi-search"></i></button>
-            </div>
-            <div class="col-6 col-md-2 d-grid">
-              <button class="btn btn-sw-outline" type="button" id="btn_cetak_laporan" data-bs-toggle="modal" data-bs-target="#modal_cetak_laporan" disabled><i class="bi bi-printer me-1"></i> Cetak</button>
-            </div>
+
+        <form id="form_filter_laporan" class="row g-2 align-items-end mb-3" novalidate>
+          <div class="col-12 col-md">
+            <label for="tanggal_mulai" class="form-label sw-filter-label">Tanggal Mulai</label>
+            <input type="date" class="form-control" id="tanggal_mulai" name="tanggal_mulai" required>
+          </div>
+          <div class="col-12 col-md">
+            <label for="tanggal_akhir" class="form-label sw-filter-label">Tanggal Akhir</label>
+            <input type="date" class="form-control" id="tanggal_akhir" name="tanggal_akhir" required>
+          </div>
+          <div class="col-12 col-md">
+            <label for="kategori_laporan" class="form-label sw-filter-label">Kategori</label>
+            <select class="form-select" id="kategori_laporan" name="kategori">
+              <option value="">Semua Kategori</option>
+              <option value="Laptop">Laptop</option>
+              <option value="Monitor">Monitor</option>
+              <option value="Aksesori">Aksesori</option>
+              <option value="Printer">Printer</option>
+              <option value="Jaringan">Jaringan</option>
+              <option value="Penyimpanan">Penyimpanan</option>
+              <option value="Proyektor">Proyektor</option>
+              <option value="Audio">Audio</option>
+              <option value="Perangkat Daya">Perangkat Daya</option>
+              <option value="CCTV">CCTV</option>
+              <option value="Perangkat Mobile">Perangkat Mobile</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-auto">
+            <button type="submit" class="btn btn-sw-outline w-100" id="btn_terapkan_filter">Terapkan Filter</button>
+          </div>
+          <div class="col-12 col-md-auto">
+            <button type="button" class="btn btn-sw-primary w-100" id="btn_cetak_laporan" data-bs-toggle="modal" data-bs-target="#modal_cetak_laporan" disabled>Cetak Laporan</button>
           </div>
         </form>
 
-        <h2 id="print_report_heading" class="report-print-heading"></h2>
-
         <div class="row g-3 mb-3">
           <div class="col-12 col-md-6">
-            <div class="sw-stat"><div class="sw-stat-label">Unit Barang Masuk</div><div class="sw-stat-value" id="laporan_total_masuk">0</div><div class="sw-stat-note"><span id="laporan_transaksi_masuk">0</span> transaksi dalam periode</div></div>
+            <div class="sw-stat">
+              <div class="sw-stat-label">Ringkasan Barang Masuk</div>
+              <div class="sw-stat-value"><span id="laporan_total_masuk">0</span> unit</div>
+              <div class="sw-stat-note"><span id="laporan_transaksi_masuk">0</span> transaksi dalam periode</div>
+            </div>
           </div>
           <div class="col-12 col-md-6">
-            <div class="sw-stat"><div class="sw-stat-label">Unit Barang Keluar</div><div class="sw-stat-value" id="laporan_total_keluar">0</div><div class="sw-stat-note"><span id="laporan_transaksi_keluar">0</span> transaksi dalam periode</div></div>
+            <div class="sw-stat">
+              <div class="sw-stat-label">Ringkasan Barang Keluar</div>
+              <div class="sw-stat-value"><span id="laporan_total_keluar">0</span> unit</div>
+              <div class="sw-stat-note"><span id="laporan_transaksi_keluar">0</span> transaksi dalam periode</div>
+            </div>
           </div>
         </div>
 
         <div class="card sw-card">
-          <div class="card-header sw-card-header">Rincian Persediaan</div>
+          <div class="card-header sw-card-header">Tabel Laporan Persediaan</div>
+          <div class="report-print-heading" id="print_report_heading">STOCKWISE &bull; Laporan Persediaan</div>
           <div class="table-responsive">
             <table class="table sw-table align-middle mb-0">
-              <thead><tr><th>Kode Barang</th><th>Nama Barang</th><th>Kategori</th><th>Stok Awal</th><th>Masuk</th><th>Keluar</th><th>Stok Akhir</th><th>Status</th></tr></thead>
-              <tbody id="tbody_laporan"><tr><td colspan="8" class="text-center">Memuat laporan...</td></tr></tbody>
+              <thead>
+                <tr><th>Kode</th><th>Nama Barang</th><th>Kategori</th><th>Stok Awal</th><th>Masuk</th><th>Keluar</th><th>Stok Akhir</th><th>Status</th></tr>
+              </thead>
+              <tbody id="tbody_laporan">
+                <tr><td colspan="8" class="text-center">Memuat laporan...</td></tr>
+              </tbody>
             </table>
           </div>
         </div>
+
       </main>
     </div>
   </div>
@@ -112,10 +126,12 @@
           <h2 class="modal-title" id="judul_cetak_laporan">Cetak Laporan</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
         </div>
-        <div class="modal-body"><p class="sw-modal-text mb-0">Laporan siap dicetak.</p></div>
+        <div class="modal-body">
+          <p class="sw-modal-text mb-0">Laporan persediaan siap dicetak setelah filter diterapkan.</p>
+        </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-sw-outline" data-bs-dismiss="modal">Batal</button>
-          <button type="button" class="btn btn-sw-primary" id="btn_ya_cetak"><i class="bi bi-printer me-1"></i> Cetak Sekarang</button>
+          <button type="button" class="btn btn-sw-primary" id="btn_ya_cetak">Cetak</button>
         </div>
       </div>
     </div>
