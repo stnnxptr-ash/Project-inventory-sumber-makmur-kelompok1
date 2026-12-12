@@ -1,3 +1,4 @@
+// Mengatur pemeriksaan sesi, nama Admin, dan tombol keluar di halaman dalam.
 (function () {
     const body = document.body;
     if (body && body.classList.contains('app-page')) {
@@ -5,6 +6,7 @@
     }
 
     const fetchWithSession = window.fetch.bind(window);
+    // Mengarahkan kembali ke halaman masuk jika sesi sudah berakhir.
     window.fetch = function (input, options) {
         return fetchWithSession(input, options).then(function (response) {
             if (response.status === 401) {
@@ -14,6 +16,7 @@
         });
     };
 
+    // Menampilkan nama dan peran Admin pada bagian atas halaman.
     function isiIdentitas(user) {
         const welcome = document.getElementById('welcome_user_name');
         if (welcome) welcome.textContent = user.username;
@@ -31,6 +34,7 @@
         });
     }
 
+    // Memeriksa sesi lebih dulu sebelum halaman lain mulai mengambil data.
     window.stockwiseAuthReady = fetch('api/session.php', {
         method: 'GET',
         credentials: 'same-origin',
@@ -54,6 +58,7 @@
         return authenticated;
     });
 
+    // Mengakhiri sesi saat Admin memilih tombol keluar.
     document.querySelectorAll('#btn_logout').forEach(function (button) {
         button.addEventListener('click', async function (event) {
             event.preventDefault();

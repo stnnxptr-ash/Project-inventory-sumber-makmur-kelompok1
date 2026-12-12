@@ -1,5 +1,6 @@
 <?php
-// 1. Panggil koneksi MariaDB & header JSON baku
+// File ini menyimpan perubahan nama, kategori, atau jumlah stok barang.
+// 1. Menyiapkan sambungan ke daftar barang.
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/auth.php';
 
@@ -8,14 +9,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     stockwiseJsonResponse('error', 'Metode request tidak didukung.', null, 405);
 }
 
-// 2. Tangkap data $_POST dari form modal edit Hilmiyeh/Salwa
+// 2. Membaca perubahan yang Admin isi pada formulir edit.
 $kode_barang   = trim($_POST['kode_barang'] ?? '');
 $nama_barang   = trim($_POST['nama_barang'] ?? '');
 $nama_kategori = trim($_POST['kategori'] ?? '');
 $stok          = trim((string)($_POST['stok'] ?? ''));
 $stok_minimum  = trim((string)($_POST['stok_minimum'] ?? ''));
 
-// 3. Validasi 1: Pastikan semua field terisi
+// 3. Memastikan nama, jenis, dan jumlah stok sudah diisi.
 if ($kode_barang === '' || $nama_barang === '' || $nama_kategori === '' || $stok === '' || $stok_minimum === '') {
     echo json_encode([
         "status"  => "error",
@@ -24,7 +25,7 @@ if ($kode_barang === '' || $nama_barang === '' || $nama_kategori === '' || $stok
     exit();
 }
 
-// 4. Validasi 2: Stok dan Stok Minimum harus berupa angka integer >= 0
+// 4. Memastikan jumlah stok berupa bilangan utuh dan tidak kurang dari nol.
 $stok_valid     = filter_var($stok, FILTER_VALIDATE_INT);
 $stok_min_valid = filter_var($stok_minimum, FILTER_VALIDATE_INT);
 if ($stok_valid === false || $stok_valid < 0 || $stok_min_valid === false || $stok_min_valid < 0) {
@@ -35,7 +36,7 @@ if ($stok_valid === false || $stok_valid < 0 || $stok_min_valid === false || $st
     exit();
 }
 
-// 5. Cari kategori_id berdasarkan nama_kategori dari tabel kategori
+// 5. Mencari jenis barang yang dipilih agar perubahan tersimpan dengan benar.
 $kat_stmt = mysqli_prepare($conn, "SELECT id FROM kategori WHERE nama_kategori = ? LIMIT 1");
 if (!$kat_stmt) {
     echo json_encode([
@@ -58,7 +59,7 @@ if (!$kat_found) {
     exit();
 }
 
-// Perbarui barang dan catat perubahan stok dalam satu transaksi database.
+// Memperbarui barang dan mencatat perubahan stok sebagai satu pekerjaan bersama.
 if (!mysqli_begin_transaction($conn)) {
     echo json_encode(["status" => "error", "message" => "Tidak dapat memulai perubahan barang."]);
     exit();

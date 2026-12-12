@@ -1,11 +1,12 @@
 <?php
-// Endpoint ini menyiapkan koneksi DB, sesi, dan fungsi transaksi yang dipakai bersama.
+// File ini membuka layanan untuk melihat riwayat dan mencatat barang masuk.
+// File bantuan menyiapkan sambungan dan aturan untuk memperbarui jumlah barang.
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/transaksi_helper.php';
 
-// Hanya sesi Admin yang boleh membaca riwayat atau menambah transaksi.
+// Hanya Admin yang boleh melihat atau mencatat barang masuk.
 stockwiseRequireAdmin();
-// Jenis 'masuk' memilih tabel barang_masuk dan menambah saldo stok di helper.
+// Pilihan 'masuk' membuat catatan penerimaan dan menambah jumlah tersedia.
 handleTransaksiBarang($conn, 'masuk');
 ?>

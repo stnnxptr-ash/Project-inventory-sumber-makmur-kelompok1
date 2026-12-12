@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Halaman ini dipakai untuk melihat dan mengelola daftar barang. -->
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -12,6 +13,7 @@
 </head>
 <body class="app-page">
 
+  <!-- Menu samping menghubungkan halaman-halaman utama aplikasi. -->
   <div class="app-layout">
 
     <aside class="sidebar d-flex flex-column">
@@ -53,6 +55,7 @@
         </div>
       </header>
 
+      <!-- Tabel dan alat pencarian untuk melihat barang menurut nama atau kategori. -->
       <main class="page-body">
 
         <div class="row g-2 mb-3">
@@ -109,6 +112,7 @@
     </div>
   </div>
 
+  <!-- Form ini dipakai untuk mengisi barang baru beserta stok awal dan batas minimumnya. -->
   <div class="modal fade sw-modal" id="modal_tambah_barang" tabindex="-1" aria-labelledby="judul_tambah_barang" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -163,6 +167,7 @@
     </div>
   </div>
 
+  <!-- Menampilkan kembali isian barang agar Admin bisa memeriksanya sebelum disimpan. -->
   <div class="modal fade sw-modal" id="modal_konfirmasi_tambah" tabindex="-1" aria-labelledby="judul_konfirmasi_tambah" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -188,6 +193,7 @@
     </div>
   </div>
 
+  <!-- Memberi tanda bahwa barang baru sudah berhasil disimpan. -->
   <div class="modal fade sw-modal" id="modal_berhasil_tambah" tabindex="-1" aria-labelledby="judul_berhasil_tambah" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-sm">
       <div class="modal-content text-center">
@@ -201,6 +207,7 @@
     </div>
   </div>
 
+  <!-- Form ini dipakai untuk mengubah nama, jenis, stok, atau batas stok minimum. -->
   <div class="modal fade sw-modal" id="modal_edit_barang" tabindex="-1" aria-labelledby="judul_edit_barang" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -256,6 +263,7 @@
     </div>
   </div>
 
+  <!-- Memastikan Admin tidak menghapus barang secara tidak sengaja. -->
   <div class="modal fade sw-modal" id="modal_hapus_barang" tabindex="-1" aria-labelledby="judul_hapus_barang" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -274,6 +282,7 @@
     </div>
   </div>
 
+   <!-- auth.js memeriksa sesi; barang.js mengisi tabel dan menangani aksi pada barang. -->
    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/auth.js"></script>
   <script src="assets/js/barang.js"></script>

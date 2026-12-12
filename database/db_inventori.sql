@@ -1,5 +1,5 @@
--- Schema awal untuk XAMPP (MySQL/MariaDB).
--- Buat tabel induk sebelum tabel yang memiliki foreign key ke tabel tersebut.
+-- Membuat tempat penyimpanan data aplikasi untuk MySQL atau MariaDB.
+-- Setiap bagian membuat satu daftar yang dipakai untuk mencatat persediaan.
 CREATE DATABASE IF NOT EXISTS `db_inventori`
   DEFAULT CHARACTER SET utf8mb4
   COLLATE utf8mb4_general_ci;
@@ -8,12 +8,14 @@ USE `db_inventori`;
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
+-- Daftar jenis barang yang bisa dipilih saat barang dibuat atau diubah.
 CREATE TABLE IF NOT EXISTS `kategori` (
   `id` int NOT NULL AUTO_INCREMENT,
   `nama_kategori` varchar(100) NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Mengisi pilihan kategori awal jika belum tersedia.
 INSERT IGNORE INTO `kategori` (`id`, `nama_kategori`) VALUES
   (1, 'Laptop'),
   (2, 'Monitor'),
@@ -27,6 +29,7 @@ INSERT IGNORE INTO `kategori` (`id`, `nama_kategori`) VALUES
   (10, 'CCTV'),
   (11, 'Perangkat Mobile');
 
+-- Menyimpan nama akun dan kata sandi Admin.
 CREATE TABLE IF NOT EXISTS `users` (
   `id` int NOT NULL AUTO_INCREMENT,
   `username` varchar(50) NOT NULL,
@@ -34,10 +37,11 @@ CREATE TABLE IF NOT EXISTS `users` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Membuat akun demo agar aplikasi bisa dicoba setelah database disiapkan.
 INSERT IGNORE INTO `users` (`id`, `username`, `PASSWORD`) VALUES
   (1, 'admin', 'admin123');
 
--- Master barang. Kolom stok menyimpan saldo terkini agar endpoint tidak perlu menghitung seluruh riwayat setiap kali membaca stok.
+-- Menyimpan daftar barang, jenisnya, jumlah yang tersedia, dan batas stok minimum.
 CREATE TABLE IF NOT EXISTS `barang` (
   `id` int NOT NULL AUTO_INCREMENT,
   `kode_barang` varchar(20) NOT NULL,
@@ -51,6 +55,7 @@ CREATE TABLE IF NOT EXISTS `barang` (
   CONSTRAINT `barang_ibfk_1` FOREIGN KEY (`kategori_id`) REFERENCES `kategori` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Mencatat setiap barang yang dikeluarkan dari gudang.
 CREATE TABLE IF NOT EXISTS `barang_keluar` (
   `id` int NOT NULL AUTO_INCREMENT,
   `barang_id` int NOT NULL,
@@ -65,8 +70,7 @@ CREATE TABLE IF NOT EXISTS `barang_keluar` (
   CONSTRAINT `barang_keluar_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Buku riwayat barang masuk: siapa mencatat, barang apa, jumlah, tanggal, dan catatannya.
--- Perubahan saldo barang dan penambahan riwayat ini dijalankan bersama dalam satu transaksi database.
+-- Mencatat barang yang diterima, jumlahnya, tanggalnya, dan siapa yang mencatat.
 CREATE TABLE IF NOT EXISTS `barang_masuk` (
   `id` int NOT NULL AUTO_INCREMENT,
   `barang_id` int NOT NULL,

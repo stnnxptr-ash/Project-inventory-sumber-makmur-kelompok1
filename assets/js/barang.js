@@ -1,4 +1,4 @@
-
+// Mengatur pencarian, penambahan, perubahan, dan penghapusan barang.
 document.addEventListener("DOMContentLoaded", async function () {
     if (window.stockwiseAuthReady && !(await window.stockwiseAuthReady)) return;
 
@@ -23,6 +23,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     let dataTampil = [];
     let kodeHapus = "";
 
+    // Menampilkan tulisan dari database tanpa membiarkannya merusak isi halaman.
     function escapeHtml(value) {
         return String(value ?? "")
             .replace(/&/g, "&amp;")
@@ -32,6 +33,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             .replace(/'/g, "&#39;");
     }
 
+    // Membuat kode barang berikutnya dari nomor terbesar yang sudah dipakai.
     function generateKodeBerikutnya(list) {
         let maxNomor = 0;
         list.forEach(function (item) {
@@ -46,12 +48,14 @@ document.addEventListener("DOMContentLoaded", async function () {
         return "ELK-" + String(maxNomor + 1).padStart(3, "0");
     }
 
+    // Mengisi kolom kode barang saat formulir tambah dibuka.
     function setKodeBarangOtomatis() {
         if (inputKodeTambah) {
             inputKodeTambah.value = generateKodeBerikutnya(daftarBarang);
         }
     }
 
+    // Menutup pop-up saat ini lalu membuka pop-up berikutnya dengan rapi.
     function switchModal(fromEl, toEl) {
         const targetModal = bootstrap.Modal.getOrCreateInstance(toEl);
         if (fromEl && fromEl.classList.contains("show")) {
@@ -64,6 +68,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
     }
 
+    // Memastikan nama barang diisi sebelum formulir diteruskan.
     function validasiFormBarang(form, namaInput) {
         if (namaInput) {
             if (namaInput.value.trim() === "") {

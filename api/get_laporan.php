@@ -1,4 +1,5 @@
 <?php
+// File ini menghitung persediaan awal, perubahan stok, dan saldo akhir untuk laporan.
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/auth.php';
 
@@ -7,6 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     stockwiseJsonResponse('error', 'Metode request tidak didukung.', [], 405);
 }
 
+// Menyusun satu jawaban laporan agar formatnya selalu sama.
 function laporanJson($status, $message, $data = null, $extra = [])
 {
     $payload = [
@@ -18,12 +20,14 @@ function laporanJson($status, $message, $data = null, $extra = [])
     exit();
 }
 
+// Memastikan tanggal yang dipilih benar-benar ada dan ditulis tahun-bulan-hari.
 function laporanTanggalValid($tanggal)
 {
     $date = DateTime::createFromFormat('!Y-m-d', $tanggal);
     return $date && $date->format('Y-m-d') === $tanggal;
 }
 
+// Menghitung berapa kali dan berapa banyak barang masuk/keluar pada pilihan pengguna.
 function laporanRingkasan($conn, $table, $tanggalMulai, $tanggalAkhir, $kategori)
 {
     $filterKategori = $kategori !== '' ? ' AND k.nama_kategori = ?' : '';
@@ -67,6 +71,7 @@ $tanggalMulai = trim($_GET['tanggal_mulai'] ?? $defaultStart);
 $tanggalAkhir = trim($_GET['tanggal_akhir'] ?? $today);
 $kategori = trim($_GET['kategori'] ?? '');
 
+// Menolak tanggal kosong, tanggal yang terbalik, atau tanggal di masa depan.
 if (!laporanTanggalValid($tanggalMulai) || !laporanTanggalValid($tanggalAkhir)) {
     laporanJson('error', 'Tanggal laporan tidak valid.', []);
 }
@@ -78,6 +83,7 @@ if ($tanggalAkhir > $today) {
 }
 
 $filterKategori = $kategori !== '' ? ' AND k.nama_kategori = ?' : '';
+// Menghitung jumlah pada awal periode, barang masuk, dan barang keluar untuk tiap barang.
 $sql = "SELECT
             b.kode_barang,
             b.nama_barang,
@@ -114,6 +120,7 @@ if (!mysqli_stmt_execute($stmt)) {
 
 mysqli_stmt_bind_result($stmt, $kodeBarang, $namaBarang, $namaKategori, $stokMinimum, $stokAwal, $jumlahMasuk, $jumlahKeluar);
 $rows = [];
+// Menghitung sisa stok dan memberi nama keadaan stok untuk setiap barang.
 while (mysqli_stmt_fetch($stmt)) {
     $stokAkhir = (int)$stokAwal + (int)$jumlahMasuk - (int)$jumlahKeluar;
     if ($stokAkhir <= 0) {
@@ -137,6 +144,7 @@ while (mysqli_stmt_fetch($stmt)) {
 }
 mysqli_stmt_close($stmt);
 
+// Menyiapkan jumlah keseluruhan transaksi pada periode yang dipilih.
 $summary = [
     'masuk' => laporanRingkasan($conn, 'barang_masuk', $tanggalMulai, $tanggalAkhir, $kategori),
     'keluar' => laporanRingkasan($conn, 'barang_keluar', $tanggalMulai, $tanggalAkhir, $kategori)

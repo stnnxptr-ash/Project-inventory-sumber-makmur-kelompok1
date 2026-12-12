@@ -1,3 +1,4 @@
+// Mengatur pilihan laporan, memuat data, dan membuka dialog cetak.
 document.addEventListener('DOMContentLoaded', async function () {
     if (window.stockwiseAuthReady && !(await window.stockwiseAuthReady)) return;
     const form = document.getElementById('form_filter_laporan');
@@ -8,6 +9,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     const tombolCetak = document.getElementById('btn_ya_cetak');
     const tombolBukaCetak = document.getElementById('btn_cetak_laporan');
 
+    // Menjaga nama barang dari database tetap tampil sebagai tulisan biasa.
     const escapeHtml = value => String(value ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
@@ -15,18 +17,21 @@ document.addEventListener('DOMContentLoaded', async function () {
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
 
+    // Mengambil tanggal hari ini agar pilihan laporan punya nilai awal yang sesuai.
     function hariIni() {
         const now = new Date();
         const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
         return local.toISOString().slice(0, 10);
     }
 
+    // Mengubah tanggal menjadi tulisan yang lebih mudah dibaca.
     function formatTanggal(value) {
         return new Intl.DateTimeFormat('id-ID', {
             day: 'numeric', month: 'long', year: 'numeric'
         }).format(new Date(value + 'T00:00:00'));
     }
 
+    // Mengisi tabel dengan hasil laporan atau pesan jika hasilnya kosong.
     function tampilBaris(rows) {
         if (!rows.length) {
             tbody.innerHTML = '<tr><td colspan="8" class="text-center">Tidak ada barang untuk filter ini.</td></tr>';
@@ -46,6 +51,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         `).join('');
     }
 
+    // Menyiapkan judul dan keterangan yang ikut muncul pada hasil cetak.
     function setTeksCetak() {
         const kategoriLabel = kategori.value || 'semua kategori';
         const heading = document.getElementById('print_report_heading');
@@ -59,6 +65,7 @@ document.addEventListener('DOMContentLoaded', async function () {
             formatTanggal(inputAkhir.value) + ', ' + kategoriLabel + ', siap dicetak.';
     }
 
+    // Meminta laporan sesuai tanggal/kategori lalu memperbarui angka dan tabel.
     async function muatLaporan() {
         if (!form.reportValidity()) return;
         if (inputMulai.value > inputAkhir.value) {
@@ -97,6 +104,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         }
     }
 
+    // Memulai laporan dari awal bulan sampai hari ini.
     const today = hariIni();
     inputMulai.value = today.slice(0, 7) + '-01';
     inputMulai.max = today;
@@ -104,6 +112,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     inputAkhir.max = today;
     inputAkhir.min = inputMulai.value;
 
+    // Menjaga rentang tanggal tetap masuk akal saat pilihan diubah.
     inputMulai.addEventListener('change', function () {
         inputAkhir.min = inputMulai.value;
         tombolBukaCetak.disabled = true;
@@ -120,6 +129,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         tombolBukaCetak.disabled = true;
         muatLaporan();
     });
+    // Menutup pop-up lalu membuka perintah cetak dari peramban.
     tombolCetak.addEventListener('click', function () {
         const modal = document.getElementById('modal_cetak_laporan');
         modal.addEventListener('hidden.bs.modal', function () {

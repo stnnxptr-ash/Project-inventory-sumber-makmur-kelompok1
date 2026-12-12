@@ -1,5 +1,7 @@
+// Mengatur pilihan barang, riwayat, dan formulir transaksi masuk/keluar.
 document.addEventListener('DOMContentLoaded', async function () {
     if (window.stockwiseAuthReady && !(await window.stockwiseAuthReady)) return;
+    // Menjaga nama barang dan catatan tetap tampil sebagai tulisan biasa.
     const escapeHtml = value => String(value ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
@@ -7,19 +9,23 @@ document.addEventListener('DOMContentLoaded', async function () {
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
 
+    // Menyimpan daftar terbaru yang dipakai di kedua formulir transaksi.
     const daftarBarang = [];
+    // Memeriksa apakah halaman ini juga memiliki bagian barang keluar.
     const barangKeluarAktif = Boolean(document.querySelector('#keluar #btn_tambah_keluar'));
     const forms = {
         masuk: document.getElementById('form_tambah_masuk'),
         keluar: barangKeluarAktif ? document.getElementById('form_tambah_keluar') : null
     };
 
+    // Mengambil tanggal sekarang untuk isian awal transaksi.
     function hariIni() {
         const now = new Date();
         const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
         return local.toISOString().slice(0, 10);
     }
 
+    // Menampilkan tanggal transaksi dengan nama bulan yang mudah dibaca.
     function formatTanggal(value) {
         if (!value) return '-';
         const date = new Date(value + 'T00:00:00');
@@ -28,12 +34,14 @@ document.addEventListener('DOMContentLoaded', async function () {
         }).format(date);
     }
 
+    // Membuat nomor yang mudah dikenali untuk setiap transaksi.
     function kodeTransaksi(jenis, item) {
         const tanggal = String(item.tanggal || '').replace(/-/g, '').slice(2, 6);
         const nomor = String(item.id).padStart(3, '0');
         return (jenis === 'masuk' ? 'BM-' : 'BK-') + tanggal + '-' + nomor;
     }
 
+    // Berpindah dari satu pop-up ke pop-up berikutnya.
     function switchModal(from, to) {
         const target = bootstrap.Modal.getOrCreateInstance(to);
         if (from.classList.contains('show')) {
@@ -46,6 +54,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         }
     }
 
+    // Mengisi tanggal hari ini dan mencegah tanggal masa depan dipilih.
     function setTanggalDefault() {
         ['masuk_tanggal', 'keluar_tanggal'].forEach(function (id) {
             const input = document.getElementById(id);
@@ -57,6 +66,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         });
     }
 
+    // Mengisi pilihan barang pada formulir transaksi.
     function isiPilihanBarang() {
         const pilihanBarang = barangKeluarAktif
             ? ['masuk_pilih_barang', 'keluar_pilih_barang']
@@ -76,6 +86,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         perbaruiStokKeluar();
     }
 
+    // Menampilkan stok tersedia dan memberi tahu jika jumlah keluar terlalu besar.
     function perbaruiStokKeluar() {
         if (!barangKeluarAktif) return;
         const select = document.getElementById('keluar_pilih_barang');
@@ -102,6 +113,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         }
     }
 
+    // Mengambil daftar barang terbaru agar pilihan dan jumlah stok tetap sesuai.
     async function muatBarang() {
         const response = await fetch('api/get_barang.php');
         const result = await response.json();
@@ -112,6 +124,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         isiPilihanBarang();
     }
 
+    // Menampilkan catatan transaksi pada tabel masuk atau keluar.
     function tampilRiwayat(jenis, rows) {
         const tbody = document.getElementById('tbody_barang_' + jenis);
         if (!rows.length) {
@@ -130,6 +143,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         `).join('');
     }
 
+    // Mengambil riwayat dan angka ringkas untuk jenis transaksi yang dipilih.
     async function muatRiwayat(jenis) {
         const response = await fetch('api/barang_' + jenis + '.php');
         const result = await response.json();
@@ -144,6 +158,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         document.getElementById(jenis + '_transaksi_hari').textContent = summary.transaksi_hari || 0;
     }
 
+    // Memeriksa formulir dan menampilkan rincian sebelum transaksi disimpan.
     function siapkanKonfirmasi(jenis) {
         const form = forms[jenis];
         const select = document.getElementById(jenis + '_pilih_barang');
@@ -188,6 +203,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         );
     }
 
+    // Menyimpan transaksi, lalu memuat ulang stok dan riwayat terbaru.
     async function simpanTransaksi(jenis, button) {
         const form = forms[jenis];
         const data = new FormData(form);

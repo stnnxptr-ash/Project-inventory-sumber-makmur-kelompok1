@@ -1,5 +1,7 @@
+/* Gaya bersama aplikasi: warna, jarak, tombol, tabel, pop-up, dan tampilan ponsel. */
 /* ===== STOCKWISE - style.css ===== */
 
+/* Warna dasar yang dipakai berulang agar tampilan mudah disamakan. */
 :root {
   --sw-blue-dark: #1e3a8a;
   --sw-blue: #3b82f6;

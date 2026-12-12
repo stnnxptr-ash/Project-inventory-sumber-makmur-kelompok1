@@ -1,5 +1,8 @@
+// Menghitung barang yang perlu diperhatikan dan menampilkannya pada halaman.
 window.StockwiseNotifications = {
     renderDashboard: function (barang) {
+        // Memisahkan barang kosong dari barang yang sudah mencapai batas minimum.
+        // Menjaga nama barang dan kode tampil sebagai tulisan biasa.
         const escapeHtml = value => String(value ?? '')
             .replace(/&/g, '&amp;')
             .replace(/</g, '&lt;')
@@ -23,6 +26,7 @@ window.StockwiseNotifications = {
             });
         });
 
+        // Menampilkan daftar barang atau pesan jika tidak ada yang perlu diperhatikan.
         function renderList(containerId, items, status, emptyText) {
             const container = document.getElementById(containerId);
             if (!container) return;

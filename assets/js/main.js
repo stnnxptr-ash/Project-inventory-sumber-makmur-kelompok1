@@ -1,3 +1,4 @@
+// Memuat data ringkasan setelah halaman siap dibuka.
 document.addEventListener('DOMContentLoaded', async function () {
     if (window.stockwiseAuthReady && !(await window.stockwiseAuthReady)) return;
 
@@ -12,6 +13,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     await ambilDataDashboard();
 });
 
+// Menampilkan nama barang dengan aman meski berisi tanda baca khusus.
 function escapeHtml(value) {
     return String(value ?? '')
         .replace(/&/g, '&amp;')
@@ -21,6 +23,7 @@ function escapeHtml(value) {
         .replace(/'/g, '&#39;');
 }
 
+// Menentukan apakah stok masih cukup, menipis, atau sudah habis.
 function getStatusBarang(stok, stokMinimum) {
     const jumlahStok = Number(stok);
     const minimum = Number(stokMinimum);
@@ -29,6 +32,7 @@ function getStatusBarang(stok, stokMinimum) {
     return { label: 'Tersedia', kelas: 'status-tersedia' };
 }
 
+// Mengambil data barang dan perubahan stok untuk mengisi dashboard.
 async function ambilDataDashboard() {
     try {
         const [barangResponse, dashboardResponse] = await Promise.all([
@@ -89,11 +93,13 @@ async function ambilDataDashboard() {
     }
 }
 
+// Mengubah tulisan pada bagian halaman yang ditunjuk oleh namanya.
 function setText(id, value) {
     const element = document.getElementById(id);
     if (element) element.textContent = String(value);
 }
 
+// Menampilkan paling banyak lima barang terbaru pada tabel dashboard.
 function tampilkanBarangTerbaru(barang) {
     const tabel = document.getElementById('tabel_latest_barang');
     if (!tabel) return;
@@ -117,6 +123,7 @@ function tampilkanBarangTerbaru(barang) {
     }).join('');
 }
 
+// Menggambar perbandingan jumlah barang menurut keadaan stoknya.
 function renderGrafikStatus(counts) {
     const container = document.getElementById('chart_status');
     if (!container) return;
@@ -146,6 +153,7 @@ function renderGrafikStatus(counts) {
     </svg>`;
 }
 
+// Menggambar jumlah barang masuk dan keluar selama tujuh hari terakhir.
 function renderGrafikMutasi(rows) {
     const container = document.getElementById('chart_mutasi');
     if (!container) return;

@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Halaman ini mencatat barang yang masuk ke gudang dan yang keluar dari gudang. -->
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -11,6 +12,7 @@
 </head>
 <body class="app-page">
 
+  <!-- Menu samping menghubungkan transaksi dengan bagian aplikasi lainnya. -->
   <div class="app-layout">
 
     <aside class="sidebar d-flex flex-column">
@@ -33,6 +35,7 @@
 
     <div class="app-content">
 
+      <!-- Bagian ini berisi ringkasan dan riwayat barang yang diterima. -->
       <section class="sw-section" id="masuk">
         <header class="topbar d-flex justify-content-between align-items-center">
           <div>
@@ -75,6 +78,7 @@
         </main>
       </section>
 
+      <!-- Bagian ini berisi ringkasan dan riwayat barang yang dikeluarkan. -->
       <section class="sw-section" id="keluar">
         <header class="topbar d-flex justify-content-between align-items-center">
           <div>
@@ -120,6 +124,7 @@
     </div>
   </div>
 
+  <!-- Pop-up untuk memilih barang, jumlah, tanggal, dan catatan barang masuk. -->
   <div class="modal fade sw-modal" id="modal_tambah_masuk" tabindex="-1" aria-labelledby="judul_tambah_masuk" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -157,6 +162,7 @@
     </div>
   </div>
 
+  <!-- Menampilkan rincian barang masuk sebelum perubahan jumlah disimpan. -->
   <div class="modal fade sw-modal" id="modal_konfirmasi_masuk" tabindex="-1" aria-labelledby="judul_konfirmasi_masuk" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -181,6 +187,7 @@
     </div>
   </div>
 
+  <!-- Memberi tanda bahwa barang masuk sudah berhasil dicatat. -->
   <div class="modal fade sw-modal" id="modal_berhasil_masuk" tabindex="-1" aria-labelledby="judul_berhasil_masuk" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-sm">
       <div class="modal-content text-center">
@@ -194,6 +201,7 @@
     </div>
   </div>
 
+  <!-- Pop-up barang keluar menampilkan stok agar jumlah yang dicatat tidak berlebihan. -->
   <div class="modal fade sw-modal" id="modal_tambah_keluar" tabindex="-1" aria-labelledby="judul_tambah_keluar" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -237,6 +245,7 @@
     </div>
   </div>
 
+  <!-- Memeriksa rincian barang keluar dan perkiraan sisa stok sebelum disimpan. -->
   <div class="modal fade sw-modal" id="modal_konfirmasi_keluar" tabindex="-1" aria-labelledby="judul_konfirmasi_keluar" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -261,6 +270,7 @@
     </div>
   </div>
 
+  <!-- Memberi tanda bahwa barang keluar sudah berhasil dicatat. -->
   <div class="modal fade sw-modal" id="modal_berhasil_keluar" tabindex="-1" aria-labelledby="judul_berhasil_keluar" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-sm">
       <div class="modal-content text-center">
@@ -274,6 +284,7 @@
     </div>
   </div>
 
+  <!-- transaksi.js mengisi riwayat dan mengirim perubahan stok saat formulir disimpan. -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/auth.js"></script>
   <script src="assets/js/transaksi.js"></script>

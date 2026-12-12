@@ -1,4 +1,5 @@
 <?php
+// File ini menyambungkan halaman ke database dan menyiapkan jawaban untuk masalah koneksi.
 header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/session_config.php';
 
@@ -11,11 +12,11 @@ if (!function_exists('mysqli_connect')) {
     exit();
 }
 
-// Matikan exception mysqli agar semua kegagalan koneksi tetap dikirim sebagai JSON.
+// Jika sambungan gagal, aplikasi tetap bisa mengirim pesan yang mudah dibaca halaman.
 mysqli_report(MYSQLI_REPORT_OFF);
 
-// Nilai bawaan cocok untuk instalasi Laragon/XAMPP yang umum. Sesuaikan secara lokal
-// melalui api/config.local.php tanpa mengubah file yang dibagikan lewat Git.
+// Pengaturan awal cocok untuk Laragon/XAMPP. Jika komputer memakai sambungan berbeda,
+// simpan pengaturan khusus di api/config.local.php agar file bersama tidak ikut berubah.
 $dbConfig = [
     'host'     => '127.0.0.1',
     'port'     => 3306,

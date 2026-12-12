@@ -1,4 +1,5 @@
 
+// Menangani pemeriksaan sesi, tampil/sembunyinya kata sandi, dan proses masuk.
 document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById("form_login");
     const username = document.getElementById("username");
@@ -8,6 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const alertText = document.getElementById("login_alert_text");
     const togglePassword = document.getElementById("toggle_password");
 
+    // Jika Admin sudah masuk, buka dashboard tanpa meminta nama akun lagi.
     fetch("api/session.php", { credentials: "same-origin", cache: "no-store" })
         .then(response => response.json())
         .then(result => {
@@ -17,7 +19,7 @@ document.addEventListener("DOMContentLoaded", function () {
         })
         .catch(function () {});
 
-    // Menampilkan atau menyembunyikan password
+    // Mengubah kata sandi menjadi terlihat atau tersembunyi saat ikon ditekan.
     togglePassword.addEventListener("click", function () {
         if (password.type === "password") {
             password.type = "text";
@@ -28,7 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Proses login menggunakan AJAX
+    // Mengirim nama akun dan kata sandi, lalu menampilkan hasil dari server.
     form.addEventListener("submit", async function (event) {
         event.preventDefault();
 

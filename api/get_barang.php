@@ -1,5 +1,6 @@
 <?php
-// 1. Panggil koneksi MariaDB & header JSON baku
+// File ini mengirim daftar barang, termasuk hasil pencarian dan pilihan kategori.
+// 1. Menyiapkan sambungan ke daftar barang.
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/auth.php';
 
@@ -8,11 +9,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     stockwiseJsonResponse('error', 'Metode request tidak didukung.', [], 405);
 }
 
-// 2. Tangkap parameter opsional untuk filter & pencarian
+// 2. Membaca kata pencarian dan jenis barang yang dipilih, jika ada.
 $kategori = trim($_GET['kategori'] ?? '');
 $cari     = trim($_GET['cari'] ?? '');
 
-// 3. Query SQL gabungan tabel barang dan kategori
+// 3. Mengambil nama barang beserta jenisnya dari daftar penyimpanan.
 $sql = "SELECT b.id, b.kode_barang, b.nama_barang, b.stok, b.stok_minimum, k.nama_kategori 
         FROM barang b 
         JOIN kategori k ON b.kategori_id = k.id 
@@ -77,7 +78,7 @@ while (mysqli_stmt_fetch($stmt)) {
 
 mysqli_stmt_close($stmt);
 
-// 4. Kirim respon JSON baku
+// 4. Mengirim daftar barang agar halaman bisa menampilkannya.
 echo json_encode([
     "status"  => "success",
     "message" => "Berhasil mengambil data barang",

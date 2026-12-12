@@ -1,5 +1,6 @@
 <?php
-// 1. Panggil koneksi MariaDB & header JSON baku
+// File ini menghapus satu barang yang dipilih Admin.
+// 1. Menyiapkan sambungan ke tempat penyimpanan barang.
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/auth.php';
 
@@ -8,10 +9,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     stockwiseJsonResponse('error', 'Metode request tidak didukung.', null, 405);
 }
 
-// 2. Tangkap kode_barang dari $_POST
+// 2. Membaca kode barang yang dipilih Admin.
 $kode_barang = trim($_POST['kode_barang'] ?? '');
 
-// 3. Validasi: Pastikan kode_barang tidak kosong
+// 3. Memastikan kode barang dikirim sebelum penghapusan dilakukan.
 if (empty($kode_barang)) {
     echo json_encode([
         "status"  => "error",
@@ -20,7 +21,7 @@ if (empty($kode_barang)) {
     exit();
 }
 
-// 4. Jalankan query DELETE berdasarkan kode_barang
+// 4. Menghapus barang yang kodenya cocok dengan pilihan Admin.
 $stmt = mysqli_prepare($conn, "DELETE FROM barang WHERE kode_barang = ?");
 if (!$stmt) {
     echo json_encode([
@@ -34,7 +35,7 @@ $executed = mysqli_stmt_execute($stmt);
 $affected = mysqli_stmt_affected_rows($stmt);
 mysqli_stmt_close($stmt);
 
-// 5. Cek apakah ada baris data yang terhapus
+// 5. Memberi tahu apakah barang berhasil ditemukan dan dihapus.
 if ($executed && $affected > 0) {
     echo json_encode([
         "status"  => "success",

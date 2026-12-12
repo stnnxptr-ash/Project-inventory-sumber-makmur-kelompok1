@@ -1,5 +1,6 @@
 <?php
-// 1. Panggil koneksi MariaDB & header JSON baku
+// File ini memeriksa nama dan kata sandi, lalu membuat sesi Admin jika cocok.
+// 1. Menyiapkan sambungan ke daftar akun Admin.
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/auth.php';
 
@@ -7,16 +8,16 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     stockwiseJsonResponse('error', 'Metode request tidak didukung.', null, 405);
 }
 
-// 2. Tangkap variabel $_POST dari form login Hilmiyeh/Salwa
+// 2. Membaca nama akun dan kata sandi dari formulir masuk.
 $username = trim($_POST['username'] ?? '');
 $password = (string)($_POST['password'] ?? '');
 
-// 3. Validasi input kosong
+// 3. Meminta kedua isian dilengkapi sebelum diperiksa.
 if (empty($username) || empty($password)) {
     stockwiseJsonResponse('error', 'Username dan Password wajib diisi!', null, 422);
 }
 
-// 4. Cek akun ke tabel users di MariaDB
+// 4. Mencari akun yang namanya cocok dengan isian.
 $stmt = mysqli_prepare($conn, "SELECT id, username, PASSWORD AS password FROM users WHERE username = ? ORDER BY id ASC LIMIT 1");
 if (!$stmt) {
     stockwiseJsonResponse('error', 'Gagal menyiapkan query login.', null, 500);
@@ -32,7 +33,7 @@ mysqli_stmt_bind_result($stmt, $user_id, $user_name, $user_password);
 $found = mysqli_stmt_fetch($stmt);
 mysqli_stmt_close($stmt);
 
-// 5. Verifikasi password & kembalikan respon JSON baku
+// 5. Mencocokkan kata sandi, lalu memberi kabar jika berhasil atau gagal.
 if (!$found) {
     stockwiseJsonResponse('error', 'Username atau password salah.', null, 401);
 }
@@ -47,7 +48,7 @@ if (!$passwordValid) {
     stockwiseJsonResponse('error', 'Username atau password salah.', null, 401);
 }
 
-// Akun demo versi lama menyimpan password teks. Ganti dengan hash setelah login sukses.
+// Jika akun lama masih menyimpan kata sandi biasa, ubah ke bentuk simpan yang lebih terlindung.
 if (!$isPasswordHash) {
     $passwordHash = password_hash($password, PASSWORD_DEFAULT);
     if ($passwordHash) {
