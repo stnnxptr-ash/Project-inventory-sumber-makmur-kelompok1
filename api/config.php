@@ -15,8 +15,7 @@ if (!function_exists('mysqli_connect')) {
 // Jika sambungan gagal, aplikasi tetap bisa mengirim pesan yang mudah dibaca halaman.
 mysqli_report(MYSQLI_REPORT_OFF);
 
-// Pengaturan awal cocok untuk Laragon/XAMPP. Jika komputer memakai sambungan berbeda,
-// simpan pengaturan khusus di api/config.local.php agar file bersama tidak ikut berubah.
+// Pengaturan koneksi database untuk Laragon/XAMPP.
 $dbConfig = [
     'host'     => '127.0.0.1',
     'port'     => 3306,
@@ -24,21 +23,6 @@ $dbConfig = [
     'password' => '',
     'database' => 'db_inventori'
 ];
-
-$localConfigPath = __DIR__ . '/config.local.php';
-if (is_file($localConfigPath)) {
-    $localConfig = require $localConfigPath;
-    if (!is_array($localConfig)) {
-        echo json_encode([
-            "status"  => "error",
-            "message" => "Isi api/config.local.php harus berupa array konfigurasi.",
-            "data"    => null
-        ]);
-        exit();
-    }
-
-    $dbConfig = array_replace($dbConfig, $localConfig);
-}
 
 $conn = @mysqli_connect(
     (string)$dbConfig['host'],
