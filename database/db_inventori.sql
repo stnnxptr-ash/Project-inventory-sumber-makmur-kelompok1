@@ -40,6 +40,7 @@ CREATE TABLE IF NOT EXISTS `users` (
 -- Membuat akun demo agar aplikasi bisa dicoba setelah database disiapkan.
 INSERT IGNORE INTO `users` (`id`, `username`, `PASSWORD`) VALUES
   (1, 'admin', 'admin123');
+  (2, 'Andi', 'admingudang');
 
 -- Menyimpan daftar barang, jenisnya, jumlah yang tersedia, dan batas stok minimum.
 CREATE TABLE IF NOT EXISTS `barang` (
